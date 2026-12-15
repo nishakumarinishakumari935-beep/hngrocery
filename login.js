@@ -48,7 +48,7 @@ window.phoneEmailListener = async function(userObj) {
         message.textContent = "Login successful!";
 
         setTimeout(() => {
-            window.location.href = "customer-dashboard.html";
+            window.location.href = "account.html";
         }, 1000);
 
     } catch (error) {
