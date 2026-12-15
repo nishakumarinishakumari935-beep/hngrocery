@@ -1,54 +1,74 @@
-
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Continue Order | HN GROCERY</title>
 </head>
-<body><script>
-(function () {
+<body>
+<p style="text-align:center;font-family:Arial;margin-top:50px;">
+    Please wait... Redirecting to login.
+</p>
 
+<script>
+(function () {
     const params = new URLSearchParams(window.location.search);
 
     const name = params.get("name");
     const image = params.get("image");
-    const price = Number(params.get("price"));
-    const minQty = 10;
 
-    if (!name || !image || !Number.isFinite(price) || price <= 0) {
-        alert("Invalid product details.");
+    const prices = {
+        "Garam Masala": 80,
+        "Red Mirch": 50,
+        "Dhaniya": 60,
+        "Mustard": 40,
+        "Tejpatta": 30,
+        "Zeera": 60
+    };
+
+    if (!name || !prices[name]) {
+        alert("Invalid product selected.");
         window.location.replace("index.html");
         return;
     }
 
-    const product = {
+    const safeImage =
+        image &&
+        image.startsWith("images/") &&
+        !image.includes("..") &&
+        !image.includes("\\")
+        ? image
+        : "images/G1.jpeg";
+
+    const pendingOrder = {
         name: name,
-        image: image,
-        price: price,
-        minQty: minQty
+        price: prices[name],
+        image: safeImage,
+        minQty: 10
     };
 
     sessionStorage.setItem(
         "hnPendingOrder",
-        JSON.stringify(product)
+        JSON.stringify(pendingOrder)
     );
 
-    let customer = null;
+    const customerData = localStorage.getItem("hnCustomer");
 
-    try {
-        customer = JSON.parse(
-            localStorage.getItem("hnCustomer")
-        );
-    } catch (error) {
-        customer = null;
+    if (customerData) {
+        try {
+            const customer = JSON.parse(customerData);
+
+            if (customer.verified && customer.mobile) {
+                window.location.replace("order.html");
+                return;
+            }
+        } catch (error) {
+            localStorage.removeItem("hnCustomer");
+        }
     }
 
-    if (customer && customer.verified && customer.mobile) {
-        window.location.replace("order.html");
-    } else {
-        window.location.replace("login.html");
-    }
-
+    window.location.replace("login.html");
 })();
-</script></body>
+</script>
+</body>
 </html>
