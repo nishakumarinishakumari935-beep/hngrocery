@@ -1,843 +1,527 @@
- <!DOCTYPE html>
-<html lang="hi">
+<!DOCTYPE html>
+<html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>hngrocery - खरे गरम मसाला और किराना स्टोर</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: Arial, Roboto, sans-serif;
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="HN GROCERY - Quality Products, Trusted Service. Best quality spices and grocery products in Siwan, Bihar.">
+
+<title>HN GROCERY | HN ENTERPRISES</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f8f5ff;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    background: linear-gradient(135deg, #4b0082, #8000b5);
+    color: white;
+    text-align: center;
+    padding: 20px 12px;
+}
+
+.logo {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    background: white;
+    border-radius: 50%;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+header h2 {
+    font-size: 17px;
+    margin-top: 8px;
+}
+
+header p {
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+/* COMPANY DETAILS */
+
+.company-details {
+    background: white;
+    margin: 15px;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.company-details h2 {
+    color: #65009c;
+    margin-bottom: 12px;
+}
+
+.company-details p {
+    margin: 8px 0;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* CONTACT */
+
+.contact {
+    background: #eee2ff;
+    margin: 15px;
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.contact h2 {
+    color: #65009c;
+    margin-bottom: 10px;
+}
+
+.contact a {
+    color: #65009c;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* WELCOME */
+
+.welcome {
+    text-align: center;
+    padding: 25px 12px;
+}
+
+.welcome h2 {
+    color: #65009c;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* PRODUCTS */
+
+.products-title {
+    text-align: center;
+    color: #65009c;
+    margin: 20px 0;
+    font-size: 27px;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    padding: 12px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 12px;
+    padding: 10px;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #eee;
+}
+
+.product-card h3 {
+    color: #65009c;
+    margin: 12px 0 8px;
+    font-size: 17px;
+}
+
+.price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 12px;
+}
+
+.order-btn {
+    display: block;
+    background: #7200a8;
+    color: white;
+    padding: 11px;
+    text-decoration: none;
+    border-radius: 7px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.order-btn:hover {
+    background: #4b0082;
+}
+
+/* ABOUT */
+
+.about {
+    background: white;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 12px;
+    line-height: 1.8;
+}
+
+.about h2 {
+    color: #65009c;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+/* FOOTER */
+
+footer {
+    background: #4b0082;
+    color: white;
+    text-align: center;
+    padding: 25px 12px;
+    margin-top: 25px;
+    line-height: 1.8;
+}
+
+/* HN AI BUTTON */
+
+.ai-button {
+    position: fixed;
+    right: 18px;
+    bottom: 20px;
+    width: 62px;
+    height: 62px;
+    background: linear-gradient(135deg,#8000b5,#4b0082);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 27px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    z-index: 9999;
+}
+
+@media(max-width: 400px) {
+
+    .gallery img {
+        height: 85px;
     }
 
-    body {
-      background: #f1f3f6;
-      color: #212121;
+    .product-card h3 {
+        font-size: 15px;
     }
 
-    /* Header (Flipkart style) */
-    .header {
-      background: #2874f0;
-      color: #fff;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.15);
+}
+
+@media(min-width: 768px) {
+
+    .products {
+        grid-template-columns: repeat(3, 1fr);
+        padding: 25px;
     }
 
-    .header-inner {
-      max-width: 1248px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
+}
 
-    .brand {
-      cursor: pointer;
-      line-height: 1.1;
-      min-width: 130px;
-    }
+</style>
 
-    .brand-name {
-      font-size: 22px;
-      font-weight: 800;
-      font-style: italic;
-      letter-spacing: 0.3px;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-style: italic;
-      color: #ffe500;
-    }
-
-    .search-box {
-      flex: 1;
-      min-width: 220px;
-      display: flex;
-      background: #fff;
-      border-radius: 2px;
-      overflow: hidden;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
-    }
-
-    .search-box input {
-      flex: 1;
-      border: none;
-      outline: none;
-      padding: 10px 14px;
-      font-size: 14px;
-    }
-
-    .search-box button {
-      border: none;
-      background: #fff;
-      color: #2874f0;
-      font-weight: 700;
-      padding: 0 14px;
-      cursor: pointer;
-      font-size: 15px;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .login-btn {
-      background: #fff;
-      color: #2874f0;
-      border: none;
-      padding: 7px 22px;
-      font-weight: 700;
-      font-size: 14px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .cart-btn {
-      background: transparent;
-      color: #fff;
-      border: none;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .cart-badge {
-      background: #ff6161;
-      color: #fff;
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 10px;
-    }
-
-    /* Category Bar */
-    .categories {
-      background: #fff;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-      margin-bottom: 10px;
-    }
-
-    .categories-inner {
-      max-width: 1248px;
-      margin: 0 auto;
-      padding: 10px 16px;
-      display: flex;
-      gap: 24px;
-      overflow-x: auto;
-    }
-
-    .cat-item {
-      cursor: pointer;
-      font-size: 13px;
-      font-weight: 600;
-      white-space: nowrap;
-      padding: 6px 10px;
-      border-radius: 4px;
-      color: #212121;
-    }
-
-    .cat-item.active,
-    .cat-item:hover {
-      color: #2874f0;
-      background: #eef4ff;
-    }
-
-    /* Main Container */
-    .container {
-      max-width: 1248px;
-      margin: 0 auto;
-      padding: 0 12px 32px;
-    }
-
-    /* Hero Banner */
-    .banner {
-      background: linear-gradient(110deg, #5a280a 0%, #8f3d0f 55%, #d97706 100%);
-      color: #fff;
-      border-radius: 2px;
-      padding: 24px;
-      margin-bottom: 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    .banner-text h1 {
-      font-size: 28px;
-      margin-bottom: 8px;
-    }
-
-    .banner-text p {
-      font-size: 15px;
-      color: #ffedd5;
-      margin-bottom: 14px;
-    }
-
-    .banner-btn {
-      background: #ffe500;
-      color: #212121;
-      border: none;
-      padding: 10px 18px;
-      font-weight: 700;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .banner-img {
-      width: 240px;
-      height: 155px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 2px solid rgba(255, 255, 255, 0.5);
-      background: #3b1a06;
-    }
-
-    /* Product Grid Section */
-    .section {
-      background: #fff;
-      padding: 16px;
-      border-radius: 2px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .section-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #f0f0f0;
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .section-header h2 {
-      font-size: 20px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 14px;
-    }
-
-    .card {
-      border: 1px solid #eaeaea;
-      border-radius: 2px;
-      padding: 12px;
-      cursor: pointer;
-      transition: box-shadow 0.2s, transform 0.2s;
-      display: flex;
-      flex-direction: column;
-      background: #fff;
-    }
-
-    .card:hover {
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-      transform: translateY(-2px);
-    }
-
-    .card img {
-      width: 100%;
-      height: 170px;
-      object-fit: cover;
-      border-radius: 2px;
-      margin-bottom: 10px;
-      background: #f8f8f8;
-    }
-
-    .card-title {
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 4px;
-      min-height: 36px;
-    }
-
-    .card-weight {
-      font-size: 12px;
-      color: #878787;
-      margin-bottom: 6px;
-    }
-
-    .rating {
-      display: inline-block;
-      background: #388e3c;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 2px 6px;
-      border-radius: 3px;
-      margin-bottom: 8px;
-      width: fit-content;
-    }
-
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-top: auto;
-    }
-
-    .price {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .mrp {
-      font-size: 13px;
-      color: #878787;
-      text-decoration: line-through;
-    }
-
-    .off {
-      font-size: 12px;
-      color: #388e3c;
-      font-weight: 700;
-    }
-
-    /* Product Detail View */
-    .product-page {
-      display: none;
-      background: #fff;
-      padding: 20px;
-      border-radius: 2px;
-      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
-    }
-
-    .back-link {
-      background: none;
-      border: none;
-      color: #2874f0;
-      font-weight: 700;
-      font-size: 14px;
-      cursor: pointer;
-      margin-bottom: 16px;
-      display: inline-block;
-    }
-
-    .detail-layout {
-      display: grid;
-      grid-template-columns: 380px 1fr;
-      gap: 28px;
-    }
-
-    @media (max-width: 780px) {
-      .detail-layout {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .detail-img-box {
-      border: 1px solid #e0e0e0;
-      padding: 12px;
-      text-align: center;
-      border-radius: 2px;
-    }
-
-    .detail-img-box img {
-      width: 100%;
-      max-height: 360px;
-      object-fit: cover;
-      border-radius: 2px;
-      background: #f8f8f8;
-    }
-
-    .upload-box {
-      margin-top: 12px;
-      padding: 10px;
-      background: #f5f9ff;
-      border: 1px dashed #2874f0;
-      border-radius: 4px;
-      font-size: 13px;
-    }
-
-    .upload-box label {
-      display: inline-block;
-      margin-top: 6px;
-      background: #2874f0;
-      color: #fff;
-      padding: 6px 12px;
-      border-radius: 2px;
-      cursor: pointer;
-      font-weight: 700;
-      font-size: 12px;
-    }
-
-    .upload-box input {
-      display: none;
-    }
-
-    .action-buttons {
-      display: flex;
-      gap: 12px;
-      margin-top: 14px;
-    }
-
-    .btn-cart {
-      flex: 1;
-      background: #ff9f00;
-      color: #fff;
-      border: none;
-      padding: 13px;
-      font-weight: 700;
-      font-size: 14px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .btn-buy {
-      flex: 1;
-      background: #fb641b;
-      color: #fff;
-      border: none;
-      padding: 13px;
-      font-weight: 700;
-      font-size: 14px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .detail-info h1 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .detail-desc {
-      margin-top: 16px;
-      line-height: 1.6;
-      font-size: 14px;
-      color: #444;
-    }
-
-    .highlights {
-      margin-top: 14px;
-      padding-left: 18px;
-      font-size: 14px;
-      line-height: 1.7;
-    }
-
-    /* Cart Drawer */
-    .cart-modal {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 200;
-      justify-content: flex-end;
-    }
-
-    .cart-panel {
-      width: 360px;
-      max-width: 100%;
-      background: #fff;
-      height: 100%;
-      display: flex;
-      flex-direction: column;
-      padding: 16px;
-    }
-
-    .cart-items {
-      flex: 1;
-      overflow-y: auto;
-      margin: 12px 0;
-    }
-
-    .cart-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #eee;
-      padding: 10px 0;
-      gap: 10px;
-      font-size: 13px;
-    }
-
-    .footer {
-      background: #172337;
-      color: #fff;
-      text-align: center;
-      padding: 18px 12px;
-      font-size: 13px;
-      margin-top: 24px;
-    }
-  </style>
 </head>
+
 <body>
 
-  <!-- Top Header -->
-  <header class="header">
-    <div class="header-inner">
-      <div class="brand" onclick="showHome()">
-        <div class="brand-name">hngrocery</div>
-        <div class="brand-sub">Shuddh Masale &amp; Kirana</div>
-      </div>
+<!-- HEADER -->
 
-      <div class="search-box">
-        <input id="searchInput" type="text" placeholder="खरे गरम मसाला, लौंग, इलायची खोजें..." oninput="renderProducts()" />
-        <button onclick="renderProducts()">Search</button>
-      </div>
+<header>
 
-      <div class="nav-actions">
-        <button class="login-btn" onclick="window.location.href='login.html'">Login</button>
-        <button class="cart-btn" onclick="toggleCart(true)">
-          Cart <span class="cart-badge" id="cartCount">0</span>
-        </button>
-      </div>
-    </div>
-  </header>
+<img
+src="images/Brown Vintage Retro Illustration Farming and Organic Product Logo (1).jpg"
+class="logo"
+alt="HN Enterprises Logo"
+onerror="this.style.display='none'">
 
-  <!-- Categories -->
-  <nav class="categories">
-    <div class="categories-inner" id="categoryBar">
-      <div class="cat-item active" onclick="setCategory('All', this)">All</div>
-      <div class="cat-item" onclick="setCategory('Khada Masala', this)">खरे गरम मसाला</div>
-      <div class="cat-item" onclick="setCategory('Elaichi & Laung', this)">इलायची और लौंग</div>
-      <div class="cat-item" onclick="setCategory('Dalchini & Mirch', this)">दालचीनी और काली मिर्च</div>
-      <div class="cat-item" onclick="setCategory('Combo Pack', this)">कॉम्बो पैक</div>
-    </div>
-  </nav>
+<h1>HN GROCERY</h1>
 
-  <main class="container">
-    <!-- Home View -->
-    <div id="homeView">
-      <section class="banner">
-        <div class="banner-text">
-          <h1>शुद्ध खरे गरम मसाला - hngrocery</h1>
-          <p>ताज़ा, बिना मिलावट वाले साबुत मसाले सीधे आपके घर तक।</p>
-          <button class="banner-btn" onclick="openProduct(1)">खरे गरम मसाला देखें</button>
-        </div>
-        <!-- Apni banner photo lagane ke liye src="images/khada-garam-masala.jpg" badal dein -->
-        <img id="bannerPhoto" class="banner-img" src="images/khada-garam-masala.jpg" alt="खरे गरम मसाला" />
-      </section>
+<h2>HN ENTERPRISES</h2>
 
-      <section class="section">
-        <div class="section-header">
-          <h2>Best of खरे गरम मसाला</h2>
-        </div>
-        <div class="grid" id="productGrid"></div>
-      </section>
-    </div>
+<p>Quality Products • Trusted Service</p>
 
-    <!-- Product Detail View -->
-    <section id="productView" class="product-page">
-      <button class="back-link" onclick="showHome()">&larr; सभी प्रोडक्ट्स पर वापस जाएं</button>
-      <div class="detail-layout">
-        <div>
-          <div class="detail-img-box">
-            <img id="detailImage" src="" alt="Product Photo" />
-            <div class="upload-box">
-              <div><strong>इस प्रोडक्ट का फोटो बदलें (Preview):</strong></div>
-              <label for="photoUpload">अपना फोटो चुनें</label>
-              <input id="photoUpload" type="file" accept="image/*" onchange="previewCustomPhoto(event)" />
-            </div>
-          </div>
-          <div class="action-buttons">
-            <button class="btn-cart" onclick="addCurrentToCart()">ADD TO CART</button>
-            <button class="btn-buy" onclick="buyNow()">BUY NOW</button>
-          </div>
-        </div>
+<p>Welcome to HN Grocery Official Website</p>
 
-        <div class="detail-info">
-          <h1 id="detailTitle"></h1>
-          <div id="detailWeight" class="card-weight"></div>
-          <div id="detailRating" class="rating"></div>
-          <div class="price-row" style="margin: 10px 0;">
-            <span id="detailPrice" class="price" style="font-size: 26px;"></span>
-            <span id="detailMrp" class="mrp" style="font-size: 16px;"></span>
-            <span id="detailOff" class="off" style="font-size: 14px;"></span>
-          </div>
-          <p id="detailDesc" class="detail-desc"></p>
-          <ul class="highlights" id="detailHighlights"></ul>
-        </div>
-      </div>
-    </section>
-  </main>
+</header>
 
-  <!-- Cart Drawer -->
-  <div id="cartModal" class="cart-modal" onclick="if(event.target === this) toggleCart(false)">
-    <div class="cart-panel">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <h3>My Cart</h3>
-        <button onclick="toggleCart(false)" style="border:none; background:none; font-size:20px; cursor:pointer;">&times;</button>
-      </div>
-      <div class="cart-items" id="cartItems"></div>
-      <div style="border-top:1px solid #ddd; padding-top:12px;">
-        <div style="display:flex; justify-content:space-between; font-weight:700; margin-bottom:10px;">
-          <span>Total:</span>
-          <span id="cartTotal">₹0</span>
-        </div>
-        <button class="btn-buy" style="width:100%;" onclick="alert('Order request received on hngrocery!')">PLACE ORDER</button>
-      </div>
-    </div>
-  </div>
 
-  <footer class="footer">
-    &copy; 2026 hngrocery.com | शुद्ध खरे गरम मसाला और किराना सामान
-  </footer>
+<!-- COMPANY DETAILS -->
 
-  <script>
-    // Default SVG placeholder jab tak aap images/ folder me apni photo nahi rakhte
-    const FALLBACK_SVG =
-      "data:image/svg+xml;charset=UTF-8," +
-      encodeURIComponent(
-        `<svg xmlns="http://w3.org" width="400" height="300">
-          <rect width="100%" height="100%" fill="#5a280a"/>
-          <circle cx="140" cy="145" r="42" fill="#92400e"/>
-          <circle cx="255" cy="150" r="38" fill="#b45309"/>
-          <text x="50%" y="235" text-anchor="middle" fill="#ffe500" font-family="Arial" font-size="22" font-weight="bold">खरे गरम मसाला</text>
-          <text x="50%" y="262" text-anchor="middle" fill="#ffffff" font-family="Arial" font-size="13">hngrocery.com</text>
-        </svg>`
-      );
+<section class="company-details">
 
-    document.getElementById("bannerPhoto").onerror = function () {
-      this.onerror = null;
-      this.src = FALLBACK_SVG;
-    };
+<h2>🏢 Company Information</h2>
 
-    // Yahan image field me apni photo ka path (jaise "images/masala1.jpg") daal dein
-    const PRODUCTS = [
-      {
-        id: 1,
-        title: "hngrocery प्रीमियम खरे गरम मसाला (साबुत मिक्स)",
-        category: "Khada Masala",
-        weight: "250 g Pouch",
-        price: 185,
-        mrp: 240,
-        rating: "4.6 ★",
-        image: "images/khada-garam-masala.jpg",
-        desc: "दालचीनी, बड़ी इलायची, छोटी इलायची, लौंग, काली मिर्च, चक्रफूल, जावित्री और तेजपत्ता का शुद्ध साबुत मिश्रण।",
-        highlights: [
-          "100% शुद्ध और बिना मिलावट के खड़े मसाले",
-          "तेज खुशबू के लिए एयर-टाइट पैकिंग",
-          "सब्ज़ी, बिरयानी और दाल तड़का के लिए उपयुक्त"
-        ]
-      },
-      {
-        id: 2,
-        title: "hngrocery शाही खरे गरम मसाला (स्पेशल पैक)",
-        category: "Khada Masala",
-        weight: "500 g Pack",
-        price: 349,
-        mrp: 460,
-        rating: "4.7 ★",
-        image: "images/shahi-khada-masala.jpg",
-        desc: "घर पर ताज़ा पीसने या सीधे तड़के में इस्तेमाल करने के लिए चुने हुए बड़े दाने वाले खरे गरम मसाले।",
-        highlights: [
-          "हाथ से साफ किए गए साबुत मसाले",
-          "कोई कृत्रिम रंग या प्रिजर्वेटिव नहीं",
-          "लंबे समय तक ताज़गी बरकरार"
-        ]
-      },
-      {
-        id: 3,
-        title: "hngrocery साबुत लौंग और हरी इलायची कॉम्बो",
-        category: "Elaichi & Laung",
-        weight: "100 g + 50 g",
-        price: 299,
-        mrp: 380,
-        rating: "4.5 ★",
-        image: "images/laung-elaichi.jpg",
-        desc: "प्राकृतिक तेल से भरपूर साबुत लौंग और खुशबूदार हरी इलायची का कॉम्बो पैक।",
-        highlights: [
-          "चाय, मिठाई और गरम मसाला बनाने के लिए बेस्ट",
-          "मजबूत प्राकृतिक सुगंध"
-        ]
-      },
-      {
-        id: 4,
-        title: "hngrocery साबुत दालचीनी और काली मिर्च",
-        category: "Dalchini & Mirch",
-        weight: "100 g + 100 g",
-        price: 215,
-        mrp: 280,
-        rating: "4.5 ★",
-        image: "images/dalchini-kali-mirch.jpg",
-        desc: "मीठी खुशबू वाली दालचीनी और तीखी साबुत काली मिर्च का शुद्ध पैक।",
-        highlights: [
-          "ताज़ा फसल से पैक किया गया",
-          "रोज़ाना के खाने और काढ़े के लिए उपयोगी"
-        ]
-      },
-      {
-        id: 5,
-        title: "hngrocery फैमिली खरे गरम मसाला कॉम्बो",
-        category: "Combo Pack",
-        weight: "1 kg Value Pack",
-        price: 659,
-        mrp: 899,
-        rating: "4.8 ★",
-        image: "images/combo-garam-masala.jpg",
-        desc: "पूरे परिवार के लिए 1 किलो साबुत खरे गरम मसाले का बचत पैक।",
-        highlights: [
-          "किराना और घरेलू उपयोग के लिए किफायती पैक",
-          "सीलबंद नमी-रोधी पैकेजिंग"
-        ]
-      }
-    ];
+<p><b>Company Name:</b> HN ENTERPRISES</p>
 
-    let selectedCategory = "All";
-    let currentProduct = null;
-    const cart = [];
+<p><b>Brand Name:</b> HN GROCERY</p>
 
-    function discountPercent(price, mrp) {
-      return Math.round(((mrp - price) / mrp) * 100);
-    }
+<p><b>Owner:</b> Ms. Nisha Kumari</p>
 
-    function setCategory(cat, el) {
-      selectedCategory = cat;
-      document.querySelectorAll(".cat-item").forEach((item) => item.classList.remove("active"));
-      el.classList.add("active");
-      showHome();
-      renderProducts();
-    }
+<p><b>Business:</b> Grocery & Spices Products</p>
 
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.trim().toLowerCase();
-      const grid = document.getElementById("productGrid");
-      const filtered = PRODUCTS.filter((p) => {
-        const matchCat = selectedCategory === "All" || p.category === selectedCategory;
-        const matchSearch =
-          !q ||
-          p.title.toLowerCase().includes(q) ||
-          p.desc.toLowerCase().includes(q) ||
-          p.category.toLowerCase().includes(q);
-        return matchCat && matchSearch;
-      });
+<p><b>Quality:</b> Quality Products • Trusted Service</p>
 
-      if (filtered.length === 0) {
-        grid.innerHTML = "<p>कोई प्रोडक्ट नहीं मिला।</p>";
-        return;
-      }
+<p><b>Location:</b> Nirala Nagar, Siwan, Bihar, India</p>
 
-      grid.innerHTML = filtered
-        .map(
-          (p) => `
-          <div class="card" onclick="openProduct(${p.id})">
-            <img src="${p.image}" alt="${p.title}" onerror="this.onerror=null;this.src=FALLBACK_SVG;" />
-            <div class="card-title">${p.title}</div>
-            <div class="card-weight">${p.weight}</div>
-            <div class="rating">${p.rating}</div>
-            <div class="price-row">
-              <span class="price">₹${p.price}</span>
-              <span class="mrp">₹${p.mrp}</span>
-              <span class="off">${discountPercent(p.price, p.mrp)}% off</span>
-            </div>
-          </div>
-        `
-        )
-        .join("");
-    }
+</section>
 
-    function openProduct(id) {
-      currentProduct = PRODUCTS.find((p) => p.id === id);
-      if (!currentProduct) return;
 
-      document.getElementById("homeView").style.display = "none";
-      document.getElementById("productView").style.display = "block";
+<!-- CONTACT -->
 
-      const imgEl = document.getElementById("detailImage");
-      imgEl.onerror = function () {
-        this.onerror = null;
-        this.src = FALLBACK_SVG;
-      };
-      imgEl.src = currentProduct.image;
+<section class="contact">
 
-      document.getElementById("detailTitle").textContent = currentProduct.title;
-      document.getElementById("detailWeight").textContent = currentProduct.weight;
-      document.getElementById("detailRating").textContent = currentProduct.rating;
-      document.getElementById("detailPrice").textContent = "₹" + currentProduct.price;
-      document.getElementById("detailMrp").textContent = "₹" + currentProduct.mrp;
-      document.getElementById("detailOff").textContent =
-        discountPercent(currentProduct.price, currentProduct.mrp) + "% off";
-      document.getElementById("detailDesc").textContent = currentProduct.desc;
-      document.getElementById("detailHighlights").innerHTML = currentProduct.highlights
-        .map((h) => `<li>${h}</li>`)
-        .join("");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
+<h2>📞 Contact Us</h2>
 
-    function showHome() {
-      document.getElementById("productView").style.display = "none";
-      document.getElementById("homeView").style.display = "block";
-    }
+<p>Mobile: <a href="tel:8294891066">8294891066</a></p>
 
-    function previewCustomPhoto(event) {
-      const file = event.target.files[0];
-      if (!file || !currentProduct) return;
-      const reader = new FileReader();
-      reader.onload = function (e) {
-        currentProduct.image = e.target.result;
-        document.getElementById("detailImage").src = e.target.result;
-        renderProducts();
-      };
-      reader.readAsDataURL(file);
-    }
+<p>Mobile: <a href="tel:9661238328">9661238328</a></p>
 
-    function addCurrentToCart() {
-      if (!currentProduct) return;
-      const existing = cart.find((item) => item.id === currentProduct.id);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        cart.push({ ...currentProduct, qty: 1 });
-      }
-      updateCartUI();
-      toggleCart(true);
-    }
+<p>WhatsApp: <a href="https://wa.me/917739233551">7739233551</a></p>
 
-    function buyNow() {
-      addCurrentToCart();
-    }
+<p>Address: Nirala Nagar, Siwan, Bihar, India</p>
 
-    function removeFromCart(id) {
-      const idx = cart.findIndex((item) => item.id === id);
-      if (idx > -1) cart.splice(idx, 1);
-      updateCartUI();
-    }
+</section>
 
-    function updateCartUI() {
-      const count = cart.reduce((sum, item) => sum + item.qty, 0);
-      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-      document.getElementById("cartCount").textContent = count;
-      document.getElementById("cartTotal").textContent = "₹" + total;
 
-      const list = document.getElementById("cartItems");
-      if (cart.length === 0) {
-        list.innerHTML = "<p style='color:#777; font-size:14px;'>Cart khali hai.</p>";
-        return;
-      }
+<!-- WELCOME -->
 
-      list.innerHTML = cart
-        .map(
-          (item) => `
-          <div class="cart-item">
-            <div>
-              <div style="font-weight:700;">${item.title}</div>
-              <div>Qty: ${item.qty} &times; ₹${item.price}</div>
-            </div>
-            <button onclick="removeFromCart(${item.id})" style="border:none; background:#fee2e2; color:#b91c1c; padding:4px 8px; cursor:pointer; border-radius:2px;">Remove</button>
-          </div>
-        `
-        )
-        .join("");
-    }
+<section class="welcome">
 
-    function toggleCart(show) {
-      document.getElementById("cartModal").style.display = show ? "flex" : "none";
-    }
+<h2>Welcome to HN GROCERY</h2>
 
-    renderProducts();
-    updateCartUI();
-  </script>
+<p>
+Welcome to HN Grocery, a brand of HN Enterprises.
+
+We believe in providing quality products and trusted service
+to our customers.
+
+Explore our products and order online.
+</p>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<h2 class="products-title">Our Products</h2>
+
+<section class="products">
+
+
+<!-- GARAM MASALA -->
+
+<div class="product-card">
+
+<div class="gallery">
+
+<img src="images/garam-masala-1.jpg" alt="Garam Masala 1">
+<img src="images/garam-masala-2.jpg" alt="Garam Masala 2">
+<img src="images/garam-masala-3.jpg" alt="Garam Masala 3">
+
+</div>
+
+<h3>Garam Masala</h3>
+
+<p class="price">₹80 / 100g</p>
+
+<a href="order.html?product=Garam%20Masala&price=80" class="order-btn">Order Now</a>
+
+</div>
+
+
+<!-- RED MIRCH -->
+
+<div class="product-card">
+
+<div class="gallery">
+
+<img src="images/20260128_114819.jpg" alt="Red Mirch 1">
+<img src="images/20260128_114826.jpg" alt="Red Mirch 2">
+<img src="images/20260128_114831.jpg" alt="Red Mirch 3">
+
+</div>
+
+<h3>Red Mirch</h3>
+
+<p class="price">₹50 / 100g</p>
+
+<a href="order.html?product=Red%20Mirch&price=50" class="order-btn">Order Now</a>
+
+</div>
+
+
+<!-- DHANIYA -->
+
+<div class="product-card">
+
+<div class="gallery">
+
+<img src="images/IMG_20260126_162305.jpg" alt="Dhaniya 1">
+<img src="images/IMG_20260126_162312.jpg" alt="Dhaniya 2">
+<img src="images/IMG_20260126_162319.jpg" alt="Dhaniya 3">
+
+</div>
+
+<h3>Dhaniya</h3>
+
+<p class="price">₹60 / 100g</p>
+
+<a href="order.html?product=Dhaniya&price=60" class="order-btn">Order Now</a>
+
+</div>
+
+
+<!-- MUSTARD -->
+
+<div class="product-card">
+
+<div class="gallery">
+
+<img src="images/IMG_20260126_164016.jpg" alt="Mustard 1">
+<img src="images/IMG_20260126_164022.jpg" alt="Mustard 2">
+<img src="images/IMG_20260126_164029.jpg" alt="Mustard 3">
+
+</div>
+
+<h3>Mustard</h3>
+
+<p class="price">₹40 / 100g</p>
+
+<a href="order.html?product=Mustard&price=40" class="order-btn">Order Now</a>
+
+</div>
+
+
+<!-- TEJPATTA -->
+
+<div class="product-card">
+
+<div class="gallery">
+
+<img src="images/IMG_20260126_162606.jpg" alt="Tejpatta 1">
+<img src="images/IMG_20260126_162613.jpg" alt="Tejpatta 2">
+<img src="images/IMG_20260126_162620.jpg" alt="Tejpatta 3">
+
+</div>
+
+<h3>Tejpatta</h3>
+
+<p class="price">₹30 / 100g</p>
+
+<a href="order.html?product=Tejpatta&price=30" class="order-btn">Order Now</a>
+
+</div>
+
+
+<!-- ZEERA -->
+
+<div class="product-card">
+
+<div class="gallery">
+
+<img src="images/20260128_114757.jpg" alt="Zeera 1">
+<img src="images/20260128_114802.jpg" alt="Zeera 2">
+<img src="images/20260128_114808.jpg" alt="Zeera 3">
+
+</div>
+
+<h3>Zeera</h3>
+
+<p class="price">₹60 / 100g</p>
+
+<a href="order.html?product=Zeera&price=60" class="order-btn">Order Now</a>
+
+</div>
+
+
+</section>
+
+
+<!-- ABOUT COMPANY -->
+
+<section class="about">
+
+<h2>About HN ENTERPRISES</h2>
+
+<p>
+HN ENTERPRISES is committed to providing quality products
+and trusted service.
+
+HN GROCERY offers grocery and spices products for customers.
+
+Our goal is customer satisfaction, quality and trust.
+</p>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<h2>HN GROCERY</h2>
+
+<p>HN ENTERPRISES</p>
+
+<p>Quality Products • Trusted Service</p>
+
+<p>Owner: Ms. Nisha Kumari</p>
+
+<p>Nirala Nagar, Siwan, Bihar, India</p>
+
+<p>Contact: 8294891066</p>
+
+<p>WhatsApp: 7739233551</p>
+
+<p>© 2026 HN ENTERPRISES. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- HN AI BUTTON -->
+
+<a href="hn-ai.html" class="ai-button" title="HN AI">
+
+🤖
+
+</a>
+
+
 </body>
+
 </html>
