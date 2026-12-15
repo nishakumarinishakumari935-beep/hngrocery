@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +8,6 @@
     <title>Customer Login | HN GROCERY</title>
 
     <link rel="stylesheet" href="login.css">
-
-    <script src="https://www.phone.email/sign_in_button_v1.js" async></script>
 </head>
 
 <body>
@@ -24,13 +23,14 @@
     <h2>Customer Login</h2>
 
     <p>Login securely using your mobile number.</p>
-     
-    <div class="pe_signin_button"
-     data-client-id="15977022581447472316">
-      </div>
-    
 
-    <p id="message"></p>
+    <div class="pe_signin_button"
+         data-client-id="15977022581447472316">
+    </div>
+
+    <p id="message" role="status">
+        Please login using your mobile number.
+    </p>
 
     <div class="divider">OR</div>
 
@@ -45,6 +45,10 @@
 
 </div>
 
+<!-- Phone.Email SDK -->
+<script src="https://www.phone.email/sign_in_button_v1.js"></script>
+
+<!-- HN Grocery Login -->
 <script src="login.js"></script>
 
 </body>
