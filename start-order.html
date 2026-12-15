@@ -1,1 +1,54 @@
 
+<!DOCTYPE html><html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Continue Order | HN GROCERY</title>
+</head>
+<body><script>
+(function () {
+
+    const params = new URLSearchParams(window.location.search);
+
+    const name = params.get("name");
+    const image = params.get("image");
+    const price = Number(params.get("price"));
+    const minQty = 10;
+
+    if (!name || !image || !Number.isFinite(price) || price <= 0) {
+        alert("Invalid product details.");
+        window.location.replace("index.html");
+        return;
+    }
+
+    const product = {
+        name: name,
+        image: image,
+        price: price,
+        minQty: minQty
+    };
+
+    sessionStorage.setItem(
+        "hnPendingOrder",
+        JSON.stringify(product)
+    );
+
+    let customer = null;
+
+    try {
+        customer = JSON.parse(
+            localStorage.getItem("hnCustomer")
+        );
+    } catch (error) {
+        customer = null;
+    }
+
+    if (customer && customer.verified && customer.mobile) {
+        window.location.replace("order.html");
+    } else {
+        window.location.replace("login.html");
+    }
+
+})();
+</script></body>
+</html>
