@@ -6,11 +6,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="description" content="HN GROCERY - Quality Products, Trusted Service. Best quality spices and grocery products in Siwan, Bihar.">
+<meta name="description" content="HN GROCERY - HN ENTERPRISES. Quality Products, Trusted Service. Grocery and Spices in Siwan Bihar.">
 
 <title>HN GROCERY | HN ENTERPRISES</title>
 
 <style>
+
+/* GENERAL */
 
 * {
     margin: 0;
@@ -20,24 +22,24 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f8f5ff;
-    color: #333;
+    background: #eadcff;
+    color: #42165f;
 }
 
 /* HEADER */
 
 header {
-    background: linear-gradient(135deg, #4b0082, #8000b5);
+    background: linear-gradient(135deg,#6b21a8,#a855f7);
     color: white;
     text-align: center;
-    padding: 20px 12px;
+    padding: 22px 12px;
 }
 
 .logo {
-    width: 100px;
-    height: 100px;
+    width: 105px;
+    height: 105px;
     object-fit: contain;
-    background: white;
+    background: #f3e8ff;
     border-radius: 50%;
     padding: 5px;
     margin-bottom: 10px;
@@ -49,167 +51,217 @@ header h1 {
 }
 
 header h2 {
-    font-size: 17px;
+    font-size: 18px;
     margin-top: 8px;
 }
 
 header p {
+    font-size: 14px;
     margin-top: 8px;
-    font-size: 14px;
 }
 
-/* COMPANY DETAILS */
+/* SPICE SLIDER */
 
-.company-details {
-    background: white;
-    margin: 15px;
-    padding: 18px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
-}
-
-.company-details h2 {
-    color: #65009c;
-    margin-bottom: 12px;
-}
-
-.company-details p {
-    margin: 8px 0;
-    font-size: 14px;
-    line-height: 1.6;
-}
-
-/* CONTACT */
-
-.contact {
-    background: #eee2ff;
-    margin: 15px;
-    padding: 18px;
-    border-radius: 12px;
+.spice-slider {
+    background: #e9d5ff;
+    padding: 15px;
     text-align: center;
 }
 
-.contact h2 {
-    color: #65009c;
-    margin-bottom: 10px;
+.spice-slider img {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    border-radius: 18px;
+    box-shadow: 0 5px 15px rgba(75,0,130,0.25);
+    transition: opacity 0.4s;
+}
+
+.slider-caption {
+    margin-top: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #6b21a8;
+}
+
+/* COMMON SECTIONS */
+
+.company-details,
+.contact,
+.about {
+    background: #f3e8ff;
+    margin: 15px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid #d8b4fe;
+    box-shadow: 0 4px 12px rgba(91,33,182,0.12);
+    text-align: center;
+}
+
+.company-details h2,
+.contact h2,
+.about h2 {
+    color: #7200a8;
+    margin-bottom: 15px;
+}
+
+.company-details p,
+.contact p {
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 .contact a {
-    color: #65009c;
-    text-decoration: none;
+    color: #7200a8;
     font-weight: bold;
+    text-decoration: none;
 }
 
 /* WELCOME */
 
 .welcome {
     text-align: center;
-    padding: 25px 12px;
+    padding: 25px 15px;
+    color: #54127c;
 }
 
 .welcome h2 {
-    color: #65009c;
     font-size: 25px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .welcome p {
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 /* PRODUCTS */
 
 .products-title {
     text-align: center;
-    color: #65009c;
-    margin: 20px 0;
+    color: #7200a8;
     font-size: 27px;
+    margin: 20px 0;
 }
 
 .products {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    grid-template-columns: repeat(2,1fr);
+    gap: 14px;
     padding: 12px;
 }
 
 .product-card {
-    background: white;
-    border-radius: 12px;
+    background: #f3e8ff;
+    border: 1px solid #d8b4fe;
+    border-radius: 15px;
     padding: 10px;
     text-align: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.10);
+    box-shadow: 0 4px 12px rgba(91,33,182,0.13);
 }
 
 .gallery {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3,1fr);
     gap: 5px;
 }
 
 .gallery img {
     width: 100%;
-    height: 115px;
+    height: 105px;
     object-fit: cover;
     border-radius: 8px;
-    background: #eee;
+    background: #e9d5ff;
 }
 
 .product-card h3 {
-    color: #65009c;
+    color: #7200a8;
     margin: 12px 0 8px;
     font-size: 17px;
 }
 
 .price {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
-    color: #333;
     margin-bottom: 12px;
 }
 
+/* BUTTONS */
+
 .order-btn {
     display: block;
-    background: #7200a8;
+    background: linear-gradient(135deg,#9333ea,#6b21a8);
     color: white;
-    padding: 11px;
+    padding: 11px 8px;
     text-decoration: none;
-    border-radius: 7px;
+    border-radius: 9px;
     font-weight: bold;
     margin-top: 8px;
 }
 
 .order-btn:hover {
-    background: #4b0082;
+    background: #581c87;
 }
 
 /* ABOUT */
 
 .about {
-    background: white;
-    margin: 15px;
-    padding: 20px;
-    border-radius: 12px;
     line-height: 1.8;
+    font-size: 14px;
 }
 
-.about h2 {
-    color: #65009c;
-    margin-bottom: 10px;
+/* LOCATION */
+
+.location-section {
+    background: #e9d5ff;
+    margin: 15px;
+    padding: 22px 15px;
+    border-radius: 18px;
     text-align: center;
+    border: 1px solid #d8b4fe;
+}
+
+.location-section h2 {
+    color: #7200a8;
+    margin-bottom: 12px;
+}
+
+.location-section h3 {
+    margin-bottom: 8px;
+}
+
+.location-section p {
+    margin-bottom: 15px;
+    line-height: 1.7;
+}
+
+.map-container {
+    width: 100%;
+    overflow: hidden;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 350px;
+    border: 0;
 }
 
 /* FOOTER */
 
 footer {
-    background: #4b0082;
+    background: linear-gradient(135deg,#581c87,#9333ea);
     color: white;
     text-align: center;
     padding: 25px 12px;
-    margin-top: 25px;
-    line-height: 1.8;
+    margin-top: 20px;
+    line-height: 1.9;
+}
+
+footer a {
+    color: white;
+    text-decoration: none;
 }
 
 /* HN AI BUTTON */
@@ -220,35 +272,50 @@ footer {
     bottom: 20px;
     width: 62px;
     height: 62px;
-    background: linear-gradient(135deg,#8000b5,#4b0082);
+    background: linear-gradient(135deg,#9333ea,#581c87);
     color: white;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
+    font-size: 29px;
     text-decoration: none;
-    font-size: 27px;
     box-shadow: 0 4px 15px rgba(0,0,0,0.3);
     z-index: 9999;
 }
 
-@media(max-width: 400px) {
+/* MOBILE RESPONSIVE */
+
+@media(max-width:400px) {
 
     .gallery img {
-        height: 85px;
+        height: 80px;
     }
 
     .product-card h3 {
-        font-size: 15px;
+        font-size: 14px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    .spice-slider img {
+        height: 220px;
     }
 
 }
 
-@media(min-width: 768px) {
+@media(min-width:768px) {
 
     .products {
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(3,1fr);
         padding: 25px;
+    }
+
+    .spice-slider img {
+        height: 400px;
+        max-width: 1100px;
     }
 
 }
@@ -259,6 +326,7 @@ footer {
 
 <body>
 
+
 <!-- HEADER -->
 
 <header>
@@ -266,8 +334,7 @@ footer {
 <img
 src="images/Brown Vintage Retro Illustration Farming and Organic Product Logo (1).jpg"
 class="logo"
-alt="HN Enterprises Logo"
-onerror="this.style.display='none'">
+alt="HN Enterprises Logo">
 
 <h1>HN GROCERY</h1>
 
@@ -278,6 +345,22 @@ onerror="this.style.display='none'">
 <p>Welcome to HN Grocery Official Website</p>
 
 </header>
+
+
+<!-- AUTOMATIC SPICE SLIDER -->
+
+<section class="spice-slider">
+
+<img
+id="spiceSlide"
+src="images/IMG_20260126_162305.jpg"
+alt="HN Grocery Quality Spices">
+
+<div class="slider-caption">
+Discover Quality Spices at HN GROCERY
+</div>
+
+</section>
 
 
 <!-- COMPANY DETAILS -->
@@ -296,7 +379,7 @@ onerror="this.style.display='none'">
 
 <p><b>Quality:</b> Quality Products • Trusted Service</p>
 
-<p><b>Location:</b> Nirala Nagar, Siwan, Bihar, India</p>
+<p><b>Location:</b> Nirala Nagar, Siwan, Bihar - 841226</p>
 
 </section>
 
@@ -307,13 +390,26 @@ onerror="this.style.display='none'">
 
 <h2>📞 Contact Us</h2>
 
-<p>Mobile: <a href="tel:8294891066">8294891066</a></p>
+<p>
+Mobile:
+<a href="tel:8294891066">8294891066</a>
+</p>
 
-<p>Mobile: <a href="tel:9661238328">9661238328</a></p>
+<p>
+Mobile:
+<a href="tel:9661238328">9661238328</a>
+</p>
 
-<p>WhatsApp: <a href="https://wa.me/917739233551">7739233551</a></p>
+<p>
+WhatsApp:
+<a href="https://wa.me/917739233551">
+7739233551
+</a>
+</p>
 
-<p>Address: Nirala Nagar, Siwan, Bihar, India</p>
+<p>
+Address: Nirala Nagar, Siwan, Bihar - 841226
+</p>
 
 </section>
 
@@ -322,15 +418,17 @@ onerror="this.style.display='none'">
 
 <section class="welcome">
 
-<h2>Welcome to HN GROCERY</h2>
+<h2>Welcome to HN GROCERY 💜</h2>
 
 <p>
 Welcome to HN Grocery, a brand of HN Enterprises.
 
-We believe in providing quality products and trusted service
-to our customers.
+We provide quality grocery and spices products
+with trusted service.
 
 Explore our products and order online.
+
+Thank you for choosing HN GROCERY.
 </p>
 
 </section>
@@ -338,7 +436,9 @@ Explore our products and order online.
 
 <!-- PRODUCTS -->
 
-<h2 class="products-title">Our Products</h2>
+<h2 class="products-title">
+Our Products
+</h2>
 
 <section class="products">
 
@@ -350,7 +450,9 @@ Explore our products and order online.
 <div class="gallery">
 
 <img src="images/garam-masala-1.jpg" alt="Garam Masala 1">
+
 <img src="images/garam-masala-2.jpg" alt="Garam Masala 2">
+
 <img src="images/garam-masala-3.jpg" alt="Garam Masala 3">
 
 </div>
@@ -359,7 +461,9 @@ Explore our products and order online.
 
 <p class="price">₹80 / 100g</p>
 
-<a href="order.html?product=Garam%20Masala&price=80" class="order-btn">Order Now</a>
+<a href="order.html?product=Garam%20Masala&price=80" class="order-btn">
+Order Now
+</a>
 
 </div>
 
@@ -371,7 +475,9 @@ Explore our products and order online.
 <div class="gallery">
 
 <img src="images/20260128_114819.jpg" alt="Red Mirch 1">
+
 <img src="images/20260128_114826.jpg" alt="Red Mirch 2">
+
 <img src="images/20260128_114831.jpg" alt="Red Mirch 3">
 
 </div>
@@ -380,7 +486,9 @@ Explore our products and order online.
 
 <p class="price">₹50 / 100g</p>
 
-<a href="order.html?product=Red%20Mirch&price=50" class="order-btn">Order Now</a>
+<a href="order.html?product=Red%20Mirch&price=50" class="order-btn">
+Order Now
+</a>
 
 </div>
 
@@ -392,7 +500,9 @@ Explore our products and order online.
 <div class="gallery">
 
 <img src="images/IMG_20260126_162305.jpg" alt="Dhaniya 1">
+
 <img src="images/IMG_20260126_162312.jpg" alt="Dhaniya 2">
+
 <img src="images/IMG_20260126_162319.jpg" alt="Dhaniya 3">
 
 </div>
@@ -401,7 +511,9 @@ Explore our products and order online.
 
 <p class="price">₹60 / 100g</p>
 
-<a href="order.html?product=Dhaniya&price=60" class="order-btn">Order Now</a>
+<a href="order.html?product=Dhaniya&price=60" class="order-btn">
+Order Now
+</a>
 
 </div>
 
@@ -413,7 +525,9 @@ Explore our products and order online.
 <div class="gallery">
 
 <img src="images/IMG_20260126_164016.jpg" alt="Mustard 1">
+
 <img src="images/IMG_20260126_164022.jpg" alt="Mustard 2">
+
 <img src="images/IMG_20260126_164029.jpg" alt="Mustard 3">
 
 </div>
@@ -422,7 +536,9 @@ Explore our products and order online.
 
 <p class="price">₹40 / 100g</p>
 
-<a href="order.html?product=Mustard&price=40" class="order-btn">Order Now</a>
+<a href="order.html?product=Mustard&price=40" class="order-btn">
+Order Now
+</a>
 
 </div>
 
@@ -434,7 +550,9 @@ Explore our products and order online.
 <div class="gallery">
 
 <img src="images/IMG_20260126_162606.jpg" alt="Tejpatta 1">
+
 <img src="images/IMG_20260126_162613.jpg" alt="Tejpatta 2">
+
 <img src="images/IMG_20260126_162620.jpg" alt="Tejpatta 3">
 
 </div>
@@ -443,7 +561,9 @@ Explore our products and order online.
 
 <p class="price">₹30 / 100g</p>
 
-<a href="order.html?product=Tejpatta&price=30" class="order-btn">Order Now</a>
+<a href="order.html?product=Tejpatta&price=30" class="order-btn">
+Order Now
+</a>
 
 </div>
 
@@ -455,7 +575,9 @@ Explore our products and order online.
 <div class="gallery">
 
 <img src="images/20260128_114757.jpg" alt="Zeera 1">
+
 <img src="images/20260128_114802.jpg" alt="Zeera 2">
+
 <img src="images/20260128_114808.jpg" alt="Zeera 3">
 
 </div>
@@ -464,7 +586,9 @@ Explore our products and order online.
 
 <p class="price">₹60 / 100g</p>
 
-<a href="order.html?product=Zeera&price=60" class="order-btn">Order Now</a>
+<a href="order.html?product=Zeera&price=60" class="order-btn">
+Order Now
+</a>
 
 </div>
 
@@ -479,13 +603,53 @@ Explore our products and order online.
 <h2>About HN ENTERPRISES</h2>
 
 <p>
-HN ENTERPRISES is committed to providing quality products
-and trusted service.
 
-HN GROCERY offers grocery and spices products for customers.
+HN ENTERPRISES is committed to providing
+quality products and trusted service.
 
-Our goal is customer satisfaction, quality and trust.
+HN GROCERY offers grocery and spices products
+for customers.
+
+Our goal is customer satisfaction,
+quality and trust.
+
 </p>
+
+</section>
+
+
+<!-- GOOGLE MAP LOCATION -->
+
+<section class="location-section">
+
+<h2>📍 Visit Our Store</h2>
+
+<h3>HN ENTERPRISES</h3>
+
+<p>
+Nirala Nagar, Siwan,<br>
+Bihar - 841226, India
+</p>
+
+<div class="map-container">
+
+<iframe
+src="https://maps.google.com/maps?q=Nirala%20Nagar%2C%20Siwan%2C%20Bihar%20841226&t=&z=15&ie=UTF8&iwloc=&output=embed"
+allowfullscreen
+loading="lazy"
+referrerpolicy="no-referrer-when-downgrade">
+</iframe>
+
+</div>
+
+<a
+href="https://www.google.com/maps/search/?api=1&query=HN+Enterprises+Nirala+Nagar+Siwan+Bihar+841226"
+target="_blank"
+class="order-btn">
+
+Get Directions
+
+</a>
 
 </section>
 
@@ -502,9 +666,9 @@ Our goal is customer satisfaction, quality and trust.
 
 <p>Owner: Ms. Nisha Kumari</p>
 
-<p>Nirala Nagar, Siwan, Bihar, India</p>
+<p>Nirala Nagar, Siwan, Bihar - 841226</p>
 
-<p>Contact: 8294891066</p>
+<p>Mobile: 8294891066</p>
 
 <p>WhatsApp: 7739233551</p>
 
@@ -516,12 +680,52 @@ Our goal is customer satisfaction, quality and trust.
 <!-- HN AI BUTTON -->
 
 <a href="hn-ai.html" class="ai-button" title="HN AI">
-
 🤖
-
 </a>
 
 
-</body>
+<!-- AUTOMATIC IMAGE CHANGE -->
 
+<script>
+
+const spicePhotos = [
+
+"images/IMG_20260126_162305.jpg",
+
+"images/IMG_20260126_164016.jpg",
+
+"images/IMG_20260126_162606.jpg",
+
+"images/20260128_114757.jpg",
+
+"images/20260128_114819.jpg",
+
+"images/IMG_20260126_162312.jpg",
+
+"images/IMG_20260126_164022.jpg",
+
+"images/IMG_20260126_162613.jpg"
+
+];
+
+let currentPhoto = 0;
+
+const spiceSlide = document.getElementById("spiceSlide");
+
+setInterval(function() {
+
+    currentPhoto++;
+
+    if(currentPhoto >= spicePhotos.length) {
+        currentPhoto = 0;
+    }
+
+    spiceSlide.src = spicePhotos[currentPhoto];
+
+}, 1000);
+
+</script>
+
+
+</body>
 </html>
