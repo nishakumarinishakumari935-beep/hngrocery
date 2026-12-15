@@ -1,32 +1,45 @@
-const customerData = localStorage.getItem("hnCustomer");
+document.addEventListener("DOMContentLoaded", function () {
 
-if (!customerData) {
-    alert("Please login to access your account.");
-    window.location.href = "login.html";
-} else {
+    const customerData = localStorage.getItem("hnCustomer");
+
+    const customerName = document.getElementById("customerName");
+    const customerMobile = document.getElementById("customerMobile");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    if (!customerData) {
+        alert("Please login to access your account.");
+        window.location.replace("login.html");
+        return;
+    }
+
+    let customer;
+
     try {
-        const customer = JSON.parse(customerData);
-
-        if (!customer.verified || !customer.mobile) {
-            throw new Error("Invalid customer login.");
-        }
-
-        document.getElementById("customerName").textContent =
-            customer.name || "Customer";
-
-        document.getElementById("customerMobile").textContent =
-            customer.mobile;
-
+        customer = JSON.parse(customerData);
     } catch (error) {
         localStorage.removeItem("hnCustomer");
-        window.location.href = "login.html";
+        window.location.replace("login.html");
+        return;
     }
-}
 
-document.getElementById("logoutBtn").addEventListener("click", function () {
-    localStorage.removeItem("hnCustomer");
+    if (!customer.verified || !customer.mobile) {
+        localStorage.removeItem("hnCustomer");
+        window.location.replace("login.html");
+        return;
+    }
 
-    alert("You have logged out successfully.");
+    customerName.textContent = customer.name || "Customer";
 
-    window.location.href = "login.html";
+    customerMobile.textContent = customer.mobile;
+
+    logoutBtn.addEventListener("click", function () {
+
+        localStorage.removeItem("hnCustomer");
+
+        alert("You have logged out successfully.");
+
+        window.location.replace("login.html");
+
+    });
+
 });
