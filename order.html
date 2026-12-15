@@ -1,242 +1,642 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Place your grocery order with HN ENTERPRISES."><title>Place Your Order | HN GROCERY</title><link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="order.css"></head><body><!-- HEADER --><header class="site-header"><div class="header-row"><div class="company-text"><h1>HN ENTERPRISES</h1><p class="tagline">
-Quality Products • Trusted Service
-</p></div><div class="header-contact"><a href="tel:8294891066">8294891066</a>
+<!DOCTYPE html>
+<html lang="en">
 
-<a href="tel:7739233551">7739233551</a>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-</div></div></header><main class="order-container"><a href="index.html" class="back-home">
-← Back to Home
-</a><div class="order-box"><div class="order-heading"><span>🛒</span>
+<meta name="description" content="Place your grocery order with HN ENTERPRISES.">
 
-<h2>Product Order</h2><p>Order your favourite products from HN GROCERY.</p></div><!-- PRODUCT DETAILS --><div class="order-product"><div class="product-image-wrapper"><img
-id="productImage"
-src="images/G1.jpeg"
-alt="Selected Product">
+<title>Place Your Order | HN GROCERY</title>
 
-</div><div class="product-details"><span class="product-badge">
-✓ Quality Product
-</span><h3 id="productName">Garam Masala</h3><p id="productDescription" class="product-description">
-Premium quality spice product from HN ENTERPRISES.
-</p><div class="product-price">₹<span id="unitPrice">80</span>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="order.css">
 
-<span>/ 100g</span>
+</head>
 
-</div><div class="product-info"><p>📦 Packet Weight: <strong>100 Grams</strong></p><p>🛍️ Minimum Order: <strong>10 Packets</strong></p><p>🚚 Estimated Delivery: <strong>10 Days</strong></p></div></div></div><!-- ORDER FORM --><form id="orderForm" class="order-form"><h3 class="form-heading">
-Customer Information
-</h3><label for="fullName">Full Name *</label>
+<body>
 
-<input
-type="text"
-id="fullName"
-placeholder="Enter your full name"
-maxlength="100"
-autocomplete="name"
-required>
+<!-- HEADER -->
 
-<label for="mobile">Mobile Number *</label>
+<header class="site-header">
 
-<input
-type="tel"
-id="mobile"
-placeholder="Enter 10 digit mobile number"
-pattern="[6-9][0-9]{9}"
-maxlength="10"
-inputmode="numeric"
-autocomplete="tel"
-required>
+    <div class="header-row">
 
-<!-- QUANTITY --><div class="quantity-section"><label for="quantity">
-Select Quantity (Packets) *
-</label><div class="quantity-control"><button
-type="button"
-id="decreaseQty"
-aria-label="Decrease quantity">
-−
-</button>
+        <div class="company-text">
 
-<input
-type="number"
-id="quantity"
-value="10"
-min="10"
-step="1"
-required>
+            <h1>HN ENTERPRISES</h1>
 
-<button
-type="button"
-id="increaseQty"
-aria-label="Increase quantity">
-+
-</button>
+            <p class="tagline">
+                Quality Products • Trusted Service
+            </p>
 
-</div><small>
-Minimum order is 10 packets.
-Each packet contains 100 grams.
-</small></div><label for="address">
-Complete Delivery Address *
-</label><textarea
-id="address"
-placeholder="House number, street, village, city, state and PIN code"
-maxlength="500"
-autocomplete="street-address"
-required></textarea><!-- ORDER SUMMARY --><div class="order-total"><h3>🧾 Order Summary</h3><div class="summary-row"><span>Product</span>
+        </div>
 
-<strong id="summaryProduct">
-Garam Masala
-</strong></div><div class="summary-row"><span>Price per Packet</span>
+        <div class="header-contact">
 
-<strong>₹<span id="displayPrice">80</span></strong>
+            <a href="tel:8294891066">8294891066</a>
 
-</div><div class="summary-row"><span>Packet Weight</span>
+            <a href="tel:7739233551">7739233551</a>
 
-<strong>100 Grams</strong>
+        </div>
 
-</div><div class="summary-row"><span>Quantity</span>
+    </div>
 
-<strong id="displayQuantity">10</strong>
-
-</div><hr><div class="summary-total"><span>Total Amount</span>
-
-<strong>₹<span id="totalAmount">800.00</span></strong>
-
-</div><div class="delivery-box">🚚 Estimated Delivery Date:
-
-<strong id="deliveryDate"></strong>
-
-<p>Estimated delivery is 10 days after order date.</p></div></div><!-- PAYMENT OPTIONS --><div class="payment-options"><h3>💳 Select Payment Method</h3><label><input
-type="radio"
-name="paymentMethod"
-value="COD"
-checked>
-
-<span>💵 Cash on Delivery</span>
-
-</label><label><input
-type="radio"
-name="paymentMethod"
-value="UPI">
-
-<span>📱 UPI Payment (Google Pay / PhonePe / Paytm)</span>
-
-</label><label><input
-type="radio"
-name="paymentMethod"
-value="CARD">
-
-<span>💳 Debit / Credit Card</span>
-
-</label></div><button
-type="submit"
-class="submit-order"
-id="submitOrder">
-
-Continue to Payment →
-
-</button><p class="secure-note">
-🔒 Your order information will be saved securely.
-</p></form></div></main><!-- FOOTER --><footer class="site-footer"><p>
-© <span id="currentYear"></span>
-HN ENTERPRISES. All rights reserved.
-</p></footer><script>
-
-/* CURRENT YEAR */
-
-document.getElementById("currentYear").textContent =
-new Date().getFullYear();
+</header>
 
 
-/* PRODUCT DETAILS */
+<!-- MAIN -->
 
-const params = new URLSearchParams(window.location.search);
+<main class="order-container">
 
-const productName =
-params.get("name") || "Garam Masala";
-
-const requestedImage =
-params.get("image") || "images/G1.jpeg";
-
-const parsedPrice = Number(params.get("price"));
-
-const productPrice =
-Number.isFinite(parsedPrice) && parsedPrice > 0
-? parsedPrice
-: 80;
+    <a href="index.html" class="back-home">
+        ← Back to Home
+    </a>
 
 
-/* PRODUCT DESCRIPTIONS */
+    <div class="order-box">
 
-const descriptions = {
 
-"Garam Masala":
-"Aromatic spice blend used to prepare delicious Indian curries, vegetables and traditional dishes.",
+        <!-- HEADING -->
 
-"Red Mirch":
-"Red chilli spice for adding colour, flavour and heat to your favourite Indian recipes.",
+        <div class="order-heading">
 
-"Dhaniya":
-"Traditional coriander spice suitable for everyday cooking, curries and vegetables.",
+            <span>🛒</span>
 
-"Mustard":
-"Mustard seeds commonly used for seasoning, tempering and traditional Indian cooking.",
+            <h2>Product Order</h2>
 
-"Tejpatta":
-"Fragrant bay leaves used to enhance the aroma and flavour of rice, curries and other dishes.",
+            <p>
+                Order your favourite products from HN GROCERY.
+            </p>
 
-"Zeera":
-"Aromatic cumin seeds widely used in Indian cooking, seasoning and delicious recipes."
+        </div>
+
+
+        <!-- PRODUCT DETAILS -->
+
+        <div class="order-product">
+
+            <div class="product-image-wrapper">
+
+                <img
+                    id="productImage"
+                    src="images/G1.jpeg"
+                    alt="Selected Product"
+                >
+
+            </div>
+
+
+            <div class="product-details">
+
+                <span class="product-badge">
+                    ✓ Quality Product
+                </span>
+
+                <h3 id="productName">
+                    Garam Masala
+                </h3>
+
+                <p
+                    id="productDescription"
+                    class="product-description"
+                >
+                    Premium quality spice product from HN ENTERPRISES.
+                </p>
+
+
+                <div class="product-price">
+
+                    ₹<span id="unitPrice">80</span>
+
+                    <span>/ 100g</span>
+
+                </div>
+
+
+                <div class="product-info">
+
+                    <p>
+                        📦 Packet Weight:
+                        <strong>100 Grams</strong>
+                    </p>
+
+                    <p>
+                        🛍️ Minimum Order:
+                        <strong>10 Packets</strong>
+                    </p>
+
+                    <p>
+                        🚚 Estimated Delivery:
+                        <strong>10 Days</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ORDER FORM -->
+
+        <form id="orderForm" class="order-form">
+
+            <h3 class="form-heading">
+                Customer Information
+            </h3>
+
+
+            <!-- NAME -->
+
+            <label for="fullName">
+                Full Name *
+            </label>
+
+            <input
+                type="text"
+                id="fullName"
+                placeholder="Enter your full name"
+                maxlength="100"
+                autocomplete="name"
+                required
+            >
+
+
+            <!-- MOBILE -->
+
+            <label for="mobile">
+                Verified Mobile Number *
+            </label>
+
+            <input
+                type="tel"
+                id="mobile"
+                placeholder="Verified mobile number"
+                pattern="[6-9][0-9]{9}"
+                maxlength="10"
+                inputmode="numeric"
+                autocomplete="tel"
+                readonly
+                required
+            >
+
+
+            <!-- QUANTITY -->
+
+            <div class="quantity-section">
+
+                <label for="quantity">
+                    Select Quantity (Packets) *
+                </label>
+
+
+                <div class="quantity-control">
+
+                    <button
+                        type="button"
+                        id="decreaseQty"
+                        aria-label="Decrease quantity"
+                    >
+                        −
+                    </button>
+
+
+                    <input
+                        type="number"
+                        id="quantity"
+                        value="10"
+                        min="10"
+                        step="1"
+                        required
+                    >
+
+
+                    <button
+                        type="button"
+                        id="increaseQty"
+                        aria-label="Increase quantity"
+                    >
+                        +
+                    </button>
+
+                </div>
+
+
+                <small>
+                    Minimum order is 10 packets.
+                    Each packet contains 100 grams.
+                </small>
+
+            </div>
+
+
+            <!-- ADDRESS -->
+
+            <label for="address">
+                Complete Delivery Address *
+            </label>
+
+            <textarea
+                id="address"
+                placeholder="House number, street, village, city, state and PIN code"
+                maxlength="500"
+                autocomplete="street-address"
+                required
+            ></textarea>
+
+
+            <!-- ORDER SUMMARY -->
+
+            <div class="order-total">
+
+                <h3>🧾 Order Summary</h3>
+
+
+                <div class="summary-row">
+
+                    <span>Product</span>
+
+                    <strong id="summaryProduct">
+                        Garam Masala
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Price per Packet</span>
+
+                    <strong>
+                        ₹<span id="displayPrice">80</span>
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Packet Weight</span>
+
+                    <strong>100 Grams</strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Quantity</span>
+
+                    <strong id="displayQuantity">10</strong>
+
+                </div>
+
+
+                <hr>
+
+
+                <div class="summary-total">
+
+                    <span>Total Amount</span>
+
+                    <strong>
+                        ₹<span id="totalAmount">800.00</span>
+                    </strong>
+
+                </div>
+
+
+                <!-- DELIVERY DATE -->
+
+                <div class="delivery-box">
+
+                    🚚 Estimated Delivery Date:
+
+                    <strong id="deliveryDate"></strong>
+
+                    <p>
+                        Estimated delivery is 10 days after order date.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- PAYMENT OPTIONS -->
+
+            <div class="payment-options">
+
+                <h3>💳 Select Payment Method</h3>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="COD"
+                        checked
+                    >
+
+                    <span>
+                        💵 Cash on Delivery
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="UPI"
+                    >
+
+                    <span>
+                        📱 UPI Payment (Google Pay / PhonePe / Paytm)
+                    </span>
+
+                </label>
+
+
+                <label>
+
+                    <input
+                        type="radio"
+                        name="paymentMethod"
+                        value="CARD"
+                    >
+
+                    <span>
+                        💳 Debit / Credit Card
+                    </span>
+
+                </label>
+
+            </div>
+
+
+            <!-- SUBMIT -->
+
+            <button
+                type="submit"
+                class="submit-order"
+                id="submitOrder"
+            >
+
+                Continue to Payment →
+
+            </button>
+
+
+            <p class="secure-note">
+
+                🔒 Your order information will be saved securely.
+
+            </p>
+
+        </form>
+
+    </div>
+
+</main>
+
+
+<!-- FOOTER -->
+
+<footer class="site-footer">
+
+    <p>
+        © <span id="currentYear"></span>
+        HN ENTERPRISES. All rights reserved.
+    </p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+/* ==================================
+   CUSTOMER LOGIN CHECK
+================================== */
+
+let customer = null;
+
+try {
+
+    customer = JSON.parse(
+        localStorage.getItem("hnCustomer")
+    );
+
+} catch(error) {
+
+    customer = null;
+
+}
+
+
+if (
+    !customer ||
+    customer.verified !== true ||
+    !/^[6-9][0-9]{9}$/.test(customer.mobile || "")
+) {
+
+    window.location.replace("login.html");
+
+    throw new Error("Customer login required.");
+
+}
+
+
+/* ==================================
+   PRODUCT PRICE LIST
+================================== */
+
+const products = {
+
+    "Garam Masala": {
+        price: 80,
+        image: "images/G1.jpeg"
+    },
+
+    "Red Mirch": {
+        price: 50,
+        image: "images/IMG_20260128_114819.jpeg"
+    },
+
+    "Dhaniya": {
+        price: 60,
+        image: "images/IMG_20260126_162305.jpeg"
+    },
+
+    "Mustard": {
+        price: 40,
+        image: "images/IMG_20260126_164016.jpeg"
+    },
+
+    "Tejpatta": {
+        price: 30,
+        image: "images/IMG_20260126_162606.jpeg"
+    },
+
+    "Zeera": {
+        price: 60,
+        image: "images/IMG_20260128_114757.jpeg"
+    }
 
 };
 
 
-/* IMAGE VALIDATION */
+/* ==================================
+   SELECTED PRODUCT
+================================== */
+
+let pendingOrder = null;
+
+try {
+
+    pendingOrder = JSON.parse(
+        sessionStorage.getItem("hnPendingOrder")
+    );
+
+} catch(error) {
+
+    pendingOrder = null;
+
+}
+
+
+const params = new URLSearchParams(
+    window.location.search
+);
+
+
+const productName =
+    pendingOrder?.name ||
+    params.get("name") ||
+    "Garam Masala";
+
+
+const selectedProduct = products[productName];
+
+
+if (!selectedProduct) {
+
+    alert("Invalid product selected.");
+
+    window.location.replace("index.html");
+
+    throw new Error("Invalid product.");
+
+}
+
+
+const productPrice = selectedProduct.price;
+
+
+const requestedImage =
+    pendingOrder?.image ||
+    params.get("image") ||
+    selectedProduct.image;
+
 
 const productImage =
-requestedImage.startsWith("images/") &&
-!requestedImage.includes("..") &&
-!requestedImage.includes("\\")
-? requestedImage
-: "images/G1.jpeg";
+    requestedImage.startsWith("images/") &&
+    !requestedImage.includes("..") &&
+    !requestedImage.includes("\\")
+    ? requestedImage
+    : selectedProduct.image;
 
 
-/* MINIMUM QUANTITY */
+/* ==================================
+   PRODUCT DESCRIPTIONS
+================================== */
+
+const descriptions = {
+
+    "Garam Masala":
+    "Aromatic spice blend used to prepare delicious Indian curries, vegetables and traditional dishes.",
+
+    "Red Mirch":
+    "Red chilli spice for adding colour, flavour and heat to your favourite Indian recipes.",
+
+    "Dhaniya":
+    "Traditional coriander spice suitable for everyday cooking, curries and vegetables.",
+
+    "Mustard":
+    "Mustard seeds commonly used for seasoning, tempering and traditional Indian cooking.",
+
+    "Tejpatta":
+    "Fragrant bay leaves used to enhance the aroma and flavour of rice, curries and other dishes.",
+
+    "Zeera":
+    "Aromatic cumin seeds widely used in Indian cooking, seasoning and delicious recipes."
+
+};
+
+
+/* ==================================
+   DISPLAY PRODUCT
+================================== */
+
+document.getElementById("productName").textContent =
+    productName;
+
+
+document.getElementById("summaryProduct").textContent =
+    productName;
+
+
+document.getElementById("productDescription").textContent =
+    descriptions[productName];
+
+
+document.getElementById("productImage").src =
+    productImage;
+
+
+document.getElementById("unitPrice").textContent =
+    productPrice.toFixed(2);
+
+
+document.getElementById("displayPrice").textContent =
+    productPrice.toFixed(2);
+
+
+/* ==================================
+   CUSTOMER INFORMATION
+================================== */
+
+document.getElementById("mobile").value =
+    customer.mobile;
+
+
+document.getElementById("fullName").value =
+    customer.name || "";
+
+
+/* ==================================
+   QUANTITY CONTROL
+================================== */
 
 const minQty = 10;
 
 
-/* SHOW PRODUCT INFORMATION */
-
-document.getElementById("productName").textContent =
-productName;
-
-document.getElementById("summaryProduct").textContent =
-productName;
-
-document.getElementById("productDescription").textContent =
-descriptions[productName] ||
-"Quality product from HN ENTERPRISES.";
-
-document.getElementById("productImage").src =
-productImage;
-
-document.getElementById("unitPrice").textContent =
-productPrice.toFixed(2);
-
-document.getElementById("displayPrice").textContent =
-productPrice.toFixed(2);
-
-
-/* QUANTITY CONTROL */
-
 const quantityInput =
-document.getElementById("quantity");
+    document.getElementById("quantity");
+
 
 const decreaseBtn =
-document.getElementById("decreaseQty");
+    document.getElementById("decreaseQty");
+
 
 const increaseBtn =
-document.getElementById("increaseQty");
+    document.getElementById("increaseQty");
 
 
 quantityInput.min = minQty;
@@ -246,76 +646,70 @@ quantityInput.value = minQty;
 
 function updateTotal() {
 
-let quantity = Number(quantityInput.value);
+    let quantity = Number(quantityInput.value);
 
-if (!Number.isSafeInteger(quantity) || quantity < minQty) {
 
-quantity = minQty;
+    if (
+        !Number.isSafeInteger(quantity) ||
+        quantity < minQty
+    ) {
 
-}
+        quantity = minQty;
 
-quantityInput.value = quantity;
+    }
 
-const total = quantity * productPrice;
 
-document.getElementById("displayQuantity").textContent =
-quantity;
+    quantityInput.value = quantity;
 
-document.getElementById("totalAmount").textContent =
-total.toFixed(2);
 
-decreaseBtn.disabled = quantity <= minQty;
+    const total = quantity * productPrice;
+
+
+    document.getElementById("displayQuantity").textContent =
+        quantity;
+
+
+    document.getElementById("totalAmount").textContent =
+        total.toFixed(2);
+
+
+    decreaseBtn.disabled =
+        quantity <= minQty;
 
 }
 
 
 decreaseBtn.addEventListener("click", function() {
 
-let quantity = Number(quantityInput.value);
+    let quantity = Number(quantityInput.value);
 
-if (quantity > minQty) {
 
-quantityInput.value = quantity - 1;
+    if (quantity > minQty) {
 
-updateTotal();
+        quantityInput.value = quantity - 1;
 
-}
+        updateTotal();
+
+    }
 
 });
 
 
 increaseBtn.addEventListener("click", function() {
 
-let quantity = Number(quantityInput.value);
-
-if (Number.isSafeInteger(quantity) &&
-quantity < Number.MAX_SAFE_INTEGER) {
-
-quantityInput.value = quantity + 1;
-
-updateTotal();
-
-}
-
-});
+    let quantity = Number(quantityInput.value);
 
 
-quantityInput.addEventListener("input", function() {
+    if (
+        Number.isSafeInteger(quantity) &&
+        quantity < 100000
+    ) {
 
-const quantity = Number(quantityInput.value);
+        quantityInput.value = quantity + 1;
 
-if (
-Number.isSafeInteger(quantity) &&
-quantity >= minQty
-) {
+        updateTotal();
 
-document.getElementById("displayQuantity").textContent =
-quantity;
-
-document.getElementById("totalAmount").textContent =
-(quantity * productPrice).toFixed(2);
-
-}
+    }
 
 });
 
@@ -325,144 +719,199 @@ quantityInput.addEventListener("change", updateTotal);
 updateTotal();
 
 
-/* DELIVERY DATE */
+/* ==================================
+   DELIVERY DATE
+================================== */
 
 const orderDate = new Date();
 
+
 const deliveryDate = new Date(orderDate);
 
-deliveryDate.setDate(deliveryDate.getDate() + 10);
+
+deliveryDate.setDate(
+    deliveryDate.getDate() + 10
+);
+
 
 document.getElementById("deliveryDate").textContent =
 
-deliveryDate.toLocaleDateString("en-IN", {
+    deliveryDate.toLocaleDateString("en-IN", {
 
-day: "2-digit",
+        day: "2-digit",
 
-month: "long",
+        month: "long",
 
-year: "numeric"
+        year: "numeric"
 
-});
+    });
 
 
-/* FORM SUBMISSION */
+/* ==================================
+   CURRENT YEAR
+================================== */
+
+document.getElementById("currentYear").textContent =
+    new Date().getFullYear();
+
+
+/* ==================================
+   FORM SUBMISSION
+================================== */
 
 document.getElementById("orderForm").addEventListener(
-"submit",
-function(event) {
 
-event.preventDefault();
+    "submit",
 
-if (!this.reportValidity()) {
-return;
-}
+    function(event) {
+
+        event.preventDefault();
 
 
-const quantity = Number(quantityInput.value);
+        if (!this.reportValidity()) {
+
+            return;
+
+        }
 
 
-if (
-!Number.isSafeInteger(quantity) ||
-quantity < minQty
-) {
-
-alert("Minimum order quantity is 10 packets.");
-
-return;
-
-}
+        const fullName =
+            document.getElementById("fullName").value.trim();
 
 
-const mobile =
-document.getElementById("mobile").value.trim();
-
-if (!/^[6-9][0-9]{9}$/.test(mobile)) {
-
-alert("Please enter a valid 10 digit mobile number.");
-
-return;
-
-}
+        const mobile =
+            document.getElementById("mobile").value.trim();
 
 
-const totalAmount = quantity * productPrice;
-
-if (!Number.isFinite(totalAmount) ||
-totalAmount <= 0) {
-
-alert("Invalid order amount.");
-
-return;
-
-}
+        const address =
+            document.getElementById("address").value.trim();
 
 
-const paymentOption =
-document.querySelector(
-'input[name="paymentMethod"]:checked'
+        const quantity =
+            Number(quantityInput.value);
+
+
+        if (!fullName) {
+
+            alert("Please enter your full name.");
+
+            return;
+
+        }
+
+
+        if (!/^[6-9][0-9]{9}$/.test(mobile)) {
+
+            alert("Invalid mobile number. Please login again.");
+
+            return;
+
+        }
+
+
+        if (
+            !Number.isSafeInteger(quantity) ||
+            quantity < minQty
+        ) {
+
+            alert("Minimum order quantity is 10 packets.");
+
+            return;
+
+        }
+
+
+        const totalAmount =
+            quantity * productPrice;
+
+
+        if (
+            !Number.isFinite(totalAmount) ||
+            totalAmount <= 0
+        ) {
+
+            alert("Invalid order amount.");
+
+            return;
+
+        }
+
+
+        const paymentOption =
+            document.querySelector(
+                'input[name="paymentMethod"]:checked'
+            );
+
+
+        if (!paymentOption) {
+
+            alert("Please select a payment method.");
+
+            return;
+
+        }
+
+
+        const paymentMethod =
+            paymentOption.value;
+
+
+        /* ORDER DETAILS */
+
+        const orderDetails = {
+
+            customerName: fullName,
+
+            mobile: mobile,
+
+            address: address,
+
+            productName: productName,
+
+            productImage: productImage,
+
+            price: productPrice,
+
+            quantity: quantity,
+
+            totalAmount: totalAmount,
+
+            paymentMethod: paymentMethod,
+
+            orderDate: orderDate.toISOString(),
+
+            deliveryDate: deliveryDate.toISOString()
+
+        };
+
+
+        /* SAVE ORDER */
+
+        try {
+
+            localStorage.setItem(
+                "hnOrder",
+                JSON.stringify(orderDetails)
+            );
+
+
+            window.location.href =
+                "payment.html";
+
+
+        } catch(error) {
+
+            alert(
+                "Unable to save order. Please try again."
+            );
+
+        }
+
+    }
+
 );
 
-if (!paymentOption) {
+</script>
 
-alert("Please select a payment method.");
-
-return;
-
-}
-
-
-const paymentMethod = paymentOption.value;
-
-
-/* ORDER DATA - PAYMENT SYSTEM COMPATIBLE */
-
-const orderDetails = {
-
-customerName:
-document.getElementById("fullName").value.trim(),
-
-mobile: mobile,
-
-address:
-document.getElementById("address").value.trim(),
-
-productName: productName,
-
-productImage: productImage,
-
-price: productPrice,
-
-quantity: quantity,
-
-totalAmount: totalAmount,
-
-paymentMethod: paymentMethod,
-
-orderDate: orderDate.toISOString(),
-
-deliveryDate: deliveryDate.toISOString()
-
-};
-
-
-/* SAVE ORDER */
-
-try {
-
-localStorage.setItem(
-"hnOrder",
-JSON.stringify(orderDetails)
-);
-
-window.location.href = "payment.html";
-
-} catch(error) {
-
-alert("Unable to save order. Please try again.");
-
-}
-
-});
-
-</script></body></html>
+</body>
+  </html>
