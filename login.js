@@ -1,129 +1,42 @@
 const API_BASE = "https://hn-payment-backend-1.onrender.com";
 
-const loginForm = document.getElementById("loginForm");
 const message = document.getElementById("message");
-const loginBtn = document.getElementById("loginBtn");
 
-let otpSent = false;
+// Phone.Email successful verification callback
+window.phoneEmailListener = async function(userObj) {
 
-loginForm.addEventListener("submit", async function (e) {
+    try {
 
-    e.preventDefault();
+        message.style.color = "#198754";
+        message.textContent = "Verifying your mobile number...";
 
-    const mobile = document.getElementById("mobile").value.trim();
+        const userJsonUrl = userObj.user_json_url;
 
-    message.style.color = "#d9534f";
+        if (!userJsonUrl) {
+            throw new Error("Verification details not received.");
+        }
 
-    if (!/^[6-9]\d{9}$/.test(mobile)) {
-        message.textContent = "Please enter a valid 10 digit mobile number.";
-        return;
-    }
-
-    // SEND OTP
-
-    if (!otpSent) {
-
-        try {
-
-            loginBtn.disabled = true;
-            message.style.color = "#198754";
-            message.textContent = "Sending OTP... Please wait.";
-
-            const response = await fetch(`${API_BASE}/send-otp`, {
+        const response = await fetch(
+            `${API_BASE}/phone-email-login`,
+            {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({
-                    mobile: mobile
+                    user_json_url: userJsonUrl
                 })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "OTP could not be sent.");
             }
-
-            const otpInput = document.createElement("input");
-
-            otpInput.type = "text";
-            otpInput.id = "otp";
-            otpInput.placeholder = "Enter 6 digit OTP";
-            otpInput.maxLength = 6;
-            otpInput.inputMode = "numeric";
-            otpInput.autocomplete = "one-time-code";
-            otpInput.required = true;
-
-            otpInput.style.width = "100%";
-            otpInput.style.padding = "15px";
-            otpInput.style.marginBottom = "15px";
-            otpInput.style.border = "1px solid #198754";
-            otpInput.style.borderRadius = "9px";
-            otpInput.style.fontSize = "16px";
-
-            loginForm.insertBefore(otpInput, loginBtn);
-
-            otpSent = true;
-            loginBtn.textContent = "Verify OTP";
-
-            message.style.color = "#198754";
-            message.textContent = "OTP sent successfully. Please enter your OTP.";
-
-            otpInput.focus();
-
-        } catch (error) {
-
-            message.style.color = "#d9534f";
-            message.textContent = error.message;
-
-        } finally {
-
-            loginBtn.disabled = false;
-
-        }
-
-        return;
-    }
-
-    // VERIFY OTP
-
-    const otpInput = document.getElementById("otp");
-    const otp = otpInput.value.trim();
-
-    if (!/^\d{6}$/.test(otp)) {
-        message.textContent = "Please enter the correct 6 digit OTP.";
-        otpInput.focus();
-        return;
-    }
-
-    try {
-
-        loginBtn.disabled = true;
-        message.style.color = "#198754";
-        message.textContent = "Verifying OTP...";
-
-        const response = await fetch(`${API_BASE}/verify-otp`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                mobile: mobile,
-                otp: otp
-            })
-        });
+        );
 
         const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(data.message || "OTP verification failed.");
+            throw new Error(data.message || "Login failed.");
         }
 
-        // SAVE VERIFIED CUSTOMER MOBILE
-
         const customer = {
-            mobile: mobile,
+            mobile: data.mobile,
             verified: true
         };
 
@@ -132,22 +45,17 @@ loginForm.addEventListener("submit", async function (e) {
             JSON.stringify(customer)
         );
 
-        message.style.color = "#198754";
-        message.textContent = "OTP verified successfully!";
+        message.textContent = "Login successful!";
 
-        setTimeout(function () {
+        setTimeout(() => {
             window.location.href = "customer-dashboard.html";
-        }, 700);
+        }, 1000);
 
     } catch (error) {
 
         message.style.color = "#d9534f";
         message.textContent = error.message;
 
-    } finally {
-
-        loginBtn.disabled = false;
-
     }
 
-});
+};
