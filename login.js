@@ -2,103 +2,63 @@ const API_BASE = "https://hn-payment-backend-1.onrender.com";
 
 const message = document.getElementById("message");
 
-console.log("HN GROCERY LOGIN JS LOADED");
-
-function showMessage(text, color = "#198754") {
-    message.style.color = color;
-    message.textContent = text;
-}
-
-// Phone.Email Callback
 window.phoneEmailListener = async function(userObj) {
 
-    console.log("PHONE EMAIL CALLBACK STARTED");
-
     try {
+        message.style.color = "#198754";
+        message.textContent = "Verifying your mobile number...";
 
-        showMessage("Verifying your mobile number...");
+        console.log("Phone.Email callback received:", userObj);
 
-        if (!userObj || !userObj.user_json_url) {
-            throw new Error(
-                "Phone verification details not received."
-            );
+        const userJsonUrl = userObj && userObj.user_json_url;
+
+        if (!userJsonUrl) {
+            throw new Error("Verification details not received. Please try again.");
         }
 
-        // Send verification request to backend
-        const response = await fetch(
-            `${API_BASE}/phone-email-login`,
-            {
-                method: "POST",
+        const response = await fetch(`${API_BASE}/phone-email-login`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                user_json_url: userJsonUrl
+            })
+        });
 
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    user_json_url: userObj.user_json_url
-                })
-            }
-        );
-
-        let data;
-
-        try {
-            data = await response.json();
-        } catch (error) {
-            throw new Error("Invalid server response.");
-        }
+        const data = await response.json();
 
         if (!response.ok || !data.success) {
-            throw new Error(
-                data.message || "Mobile verification failed."
-            );
+            throw new Error(data.message || "Login failed.");
         }
 
-        if (!data.mobile) {
-            throw new Error("Mobile number not received.");
-        }
-
-        // Save verified customer
         const customer = {
-            name: "Customer",
             mobile: data.mobile,
             verified: true
         };
 
-        localStorage.setItem(
-            "hnCustomer",
-            JSON.stringify(customer)
-        );
+        localStorage.setItem("hnCustomer", JSON.stringify(customer));
 
-        showMessage(
-            "Login successful! Opening your account..."
-        );
+        message.style.color = "#198754";
+        message.textContent = "Login successful!";
 
-        // Open account page
         setTimeout(function() {
 
-            window.location.replace("account.html");
+            const pendingOrder = sessionStorage.getItem("hnPendingOrder");
+
+            if (pendingOrder) {
+                window.location.replace("order.html");
+            } else {
+                window.location.replace("account.html");
+            }
 
         }, 1000);
 
     } catch (error) {
 
-        console.error("HN LOGIN ERROR:", error);
+        console.error("Login error:", error);
 
-        if (error instanceof TypeError) {
-
-            showMessage(
-                "Server connection failed. Please try again.",
-                "#d9534f"
-            );
-
-        } else {
-
-            showMessage(
-                error.message || "Login failed.",
-                "#d9534f"
-            );
-
-        }
+        message.style.color = "#d9534f";
+        message.textContent = error.message || "Something went wrong. Please try again.";
     }
 };
