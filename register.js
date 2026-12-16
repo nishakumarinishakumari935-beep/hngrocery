@@ -1,116 +1,179 @@
-const API_BASE = "https://hn-payment-backend.onrender.com";
+const API_BASE = "https://hn-payment-backend-1.onrender.com";
 
 const registerForm = document.getElementById("registerForm");
 const registerBtn = document.getElementById("registerBtn");
 const message = document.getElementById("message");
 
-let otpSent = false;
+let isRegistering = false;
 
-registerForm.addEventListener("submit", async function (e) {
+let customerDetails = null;
+
+function showMessage(text, color = "#d9534f") {
+
+    if (message) {
+        message.style.color = color;
+        message.textContent = text;
+    }
+
+}
+
+// ----------------------------------
+// REGISTRATION FORM
+// ----------------------------------
+
+registerForm.addEventListener("submit", function(e) {
 
     e.preventDefault();
 
     const name = document.getElementById("name").value.trim();
+
     const mobile = document.getElementById("mobile").value.trim();
+
     const email = document.getElementById("email").value.trim();
+
     const address = document.getElementById("address").value.trim();
 
+    if (!name || !address) {
+
+        showMessage("Please enter your name and address.");
+
+        return;
+
+    }
+
     if (!/^[6-9]\d{9}$/.test(mobile)) {
-        message.textContent = "Please enter a valid 10 digit mobile number.";
-        return;
-    }
 
-    if (!otpSent) {
-
-        try {
-            registerBtn.disabled = true;
-            message.textContent = "Sending OTP...";
-
-            const response = await fetch(`${API_BASE}/send-otp`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json"
-                },
-                body: JSON.stringify({
-                    mobile: mobile,
-                    purpose: "register"
-                })
-            });
-
-            const data = await response.json();
-
-            if (!response.ok || !data.success) {
-                throw new Error(data.message || "OTP could not be sent.");
-            }
-
-            const otpInput = document.createElement("input");
-
-            otpInput.type = "text";
-            otpInput.id = "otp";
-            otpInput.placeholder = "Enter 6 digit OTP";
-            otpInput.maxLength = 6;
-            otpInput.required = true;
-            otpInput.style.marginTop = "15px";
-
-            registerForm.insertBefore(otpInput, registerBtn);
-
-            otpSent = true;
-            registerBtn.textContent = "Verify OTP & Register";
-
-            message.textContent = "OTP sent successfully.";
-
-        } catch (error) {
-            message.textContent = error.message;
-        } finally {
-            registerBtn.disabled = false;
-        }
+        showMessage("Please enter a valid mobile number.");
 
         return;
+
     }
 
-    const otp = document.getElementById("otp").value.trim();
+    customerDetails = {
+        name,
+        mobile,
+        email,
+        address
+    };
 
-    if (!/^\d{6}$/.test(otp)) {
-        message.textContent = "Please enter the 6 digit OTP.";
-        return;
-    }
+    showMessage(
+        "Now verify your mobile number using Phone.Email.",
+        "#198754"
+    );
+
+});
+
+// ----------------------------------
+// PHONE.EMAIL OTP VERIFICATION
+// ----------------------------------
+
+window.phoneEmailListener = async function(userObj) {
+
+    if (isRegistering) return;
+
+    isRegistering = true;
 
     try {
 
-        registerBtn.disabled = true;
-        message.textContent = "Creating your account...";
+        if (!customerDetails) {
 
-        const response = await fetch(`${API_BASE}/register`, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                name: name,
-                mobile: mobile,
-                email: email,
-                address: address,
-                otp: otp
-            })
-        });
+            throw new Error(
+                "Please fill the registration form first."
+            );
+
+        }
+
+        showMessage(
+            "Verifying your mobile number...",
+            "#198754"
+        );
+
+        const userJsonUrl =
+            userObj && userObj.user_json_url;
+
+        if (!userJsonUrl) {
+
+            throw new Error(
+                "Verification details not received."
+            );
+
+        }
+
+        const response = await fetch(
+            `${API_BASE}/phone-email-login`,
+            {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    user_json_url: userJsonUrl
+                })
+            }
+        );
 
         const data = await response.json();
 
-        if (!response.ok || !data.success) {
-            throw new Error(data.message || "Registration failed.");
+        if (!response.ok || !data.success || !data.verified) {
+
+            throw new Error(
+                data.message || "Mobile verification failed."
+            );
+
         }
 
-        localStorage.setItem("hnCustomerToken", data.token);
-        localStorage.setItem("hnCustomer", JSON.stringify(data.customer));
+        if (data.mobile !== customerDetails.mobile) {
 
-        message.textContent = "Account created successfully!";
+            throw new Error(
+                "Verified mobile number does not match registration number."
+            );
 
-        window.location.href = "customer-dashboard.html";
+        }
+
+        const customer = {
+
+            name: customerDetails.name,
+
+            mobile: data.mobile,
+
+            email: customerDetails.email,
+
+            address: customerDetails.address,
+
+            verified: true,
+
+            registered: true,
+
+            loginTime: new Date().toISOString()
+
+        };
+
+        localStorage.setItem(
+            "hnCustomer",
+            JSON.stringify(customer)
+        );
+
+        showMessage(
+            "Registration successful! Opening your account...",
+            "#198754"
+        );
+
+        setTimeout(function() {
+
+            window.location.replace("account.html");
+
+        }, 1000);
 
     } catch (error) {
-        message.textContent = error.message;
-    } finally {
-        registerBtn.disabled = false;
+
+        console.error("Registration error:", error);
+
+        showMessage(error.message);
+
+        isRegistering = false;
+
     }
 
-});
+};
