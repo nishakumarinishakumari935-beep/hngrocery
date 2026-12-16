@@ -1,45 +1,80 @@
-document.addEventListener("DOMContentLoaded", function () {
+document.addEventListener("DOMContentLoaded", function() {
 
-    const customerData = localStorage.getItem("hnCustomer");
+    const customerData =
+        localStorage.getItem("hnCustomer");
 
-    const customerName = document.getElementById("customerName");
-    const customerMobile = document.getElementById("customerMobile");
-    const logoutBtn = document.getElementById("logoutBtn");
+    const customerName =
+        document.getElementById("customerName");
+
+    const customerMobile =
+        document.getElementById("customerMobile");
+
+    const logoutBtn =
+        document.getElementById("logoutBtn");
 
     if (!customerData) {
-        alert("Please login to access your account.");
+
         window.location.replace("login.html");
+
         return;
+
     }
 
     let customer;
 
     try {
+
         customer = JSON.parse(customerData);
+
     } catch (error) {
+
         localStorage.removeItem("hnCustomer");
+
         window.location.replace("login.html");
+
         return;
+
     }
 
-    if (!customer.verified || !customer.mobile) {
+    if (
+        customer.verified !== true ||
+        !/^[6-9]\d{9}$/.test(customer.mobile || "")
+    ) {
+
         localStorage.removeItem("hnCustomer");
+
         window.location.replace("login.html");
+
         return;
+
     }
 
-    customerName.textContent = customer.name || "Customer";
+    if (customerName) {
 
-    customerMobile.textContent = customer.mobile;
+        customerName.textContent =
+            customer.name || "Customer";
 
-    logoutBtn.addEventListener("click", function () {
+    }
 
-        localStorage.removeItem("hnCustomer");
+    if (customerMobile) {
 
-        alert("You have logged out successfully.");
+        customerMobile.textContent =
+            customer.mobile;
 
-        window.location.replace("login.html");
+    }
 
-    });
+    if (logoutBtn) {
+
+        logoutBtn.addEventListener("click", function() {
+
+            localStorage.removeItem("hnCustomer");
+
+            localStorage.removeItem("hnCustomerToken");
+
+            window.location.replace("login.html");
+
+        });
+
+    }
 
 });
