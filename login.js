@@ -57,11 +57,22 @@ window.phoneEmailListener = async function(userObj) {
             throw new Error("Mobile number was not received.");
         }
 
-        const customer = {
-            mobile: data.mobile,
-            verified: true,
-            loginTime: new Date().toISOString()
-        };
+
+        const oldCustomer = JSON.parse(
+    localStorage.getItem("hnCustomer") || "{}"
+);
+
+const customer = {
+
+    ...oldCustomer,
+
+    mobile: data.mobile,
+
+    verified: true,
+
+    loginTime: new Date().toISOString()
+
+};
 
         localStorage.setItem(
             "hnCustomer",
