@@ -1,179 +1,110 @@
 const API_BASE = "https://hn-payment-backend-1.onrender.com";
 
-const registerForm = document.getElementById("registerForm");
-const registerBtn = document.getElementById("registerBtn");
+const form = document.getElementById("registerForm");
 const message = document.getElementById("message");
-
-let isRegistering = false;
+const phoneButton = document.getElementById("registerPhoneButton");
 
 let customerDetails = null;
+let isRegistering = false;
 
 function showMessage(text, color = "#d9534f") {
-
-    if (message) {
-        message.style.color = color;
-        message.textContent = text;
-    }
-
+message.textContent = text;
+message.style.color = color;
 }
 
-// ----------------------------------
-// REGISTRATION FORM
-// ----------------------------------
+// Validate details before Phone.Email button is activated
+phoneButton.addEventListener("click", function(e) {
 
-registerForm.addEventListener("submit", function(e) {
-
+if (!form.checkValidity()) {
     e.preventDefault();
+    e.stopImmediatePropagation();
 
-    const name = document.getElementById("name").value.trim();
+    form.reportValidity();
+    return;
+}
 
-    const mobile = document.getElementById("mobile").value.trim();
+customerDetails = {
+    name: document.getElementById("name").value.trim(),
+    mobile: document.getElementById("mobile").value.trim(),
+    email: document.getElementById("email").value.trim(),
+    address: document.getElementById("address").value.trim()
+};
 
-    const email = document.getElementById("email").value.trim();
+}, true);
 
-    const address = document.getElementById("address").value.trim();
-
-    if (!name || !address) {
-
-        showMessage("Please enter your name and address.");
-
-        return;
-
-    }
-
-    if (!/^[6-9]\d{9}$/.test(mobile)) {
-
-        showMessage("Please enter a valid mobile number.");
-
-        return;
-
-    }
-
-    customerDetails = {
-        name,
-        mobile,
-        email,
-        address
-    };
-
-    showMessage(
-        "Now verify your mobile number using Phone.Email.",
-        "#198754"
-    );
-
-});
-
-// ----------------------------------
-// PHONE.EMAIL OTP VERIFICATION
-// ----------------------------------
-
+// Phone.Email verification callback
 window.phoneEmailListener = async function(userObj) {
 
-    if (isRegistering) return;
+if (isRegistering) return;
 
-    isRegistering = true;
+isRegistering = true;
 
-    try {
+try {
 
-        if (!customerDetails) {
-
-            throw new Error(
-                "Please fill the registration form first."
-            );
-
-        }
-
-        showMessage(
-            "Verifying your mobile number...",
-            "#198754"
-        );
-
-        const userJsonUrl =
-            userObj && userObj.user_json_url;
-
-        if (!userJsonUrl) {
-
-            throw new Error(
-                "Verification details not received."
-            );
-
-        }
-
-        const response = await fetch(
-            `${API_BASE}/phone-email-login`,
-            {
-                method: "POST",
-
-                headers: {
-                    "Content-Type": "application/json"
-                },
-
-                body: JSON.stringify({
-                    user_json_url: userJsonUrl
-                })
-            }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success || !data.verified) {
-
-            throw new Error(
-                data.message || "Mobile verification failed."
-            );
-
-        }
-
-        if (data.mobile !== customerDetails.mobile) {
-
-            throw new Error(
-                "Verified mobile number does not match registration number."
-            );
-
-        }
-
-        const customer = {
-
-            name: customerDetails.name,
-
-            mobile: data.mobile,
-
-            email: customerDetails.email,
-
-            address: customerDetails.address,
-
-            verified: true,
-
-            registered: true,
-
-            loginTime: new Date().toISOString()
-
-        };
-
-        localStorage.setItem(
-            "hnCustomer",
-            JSON.stringify(customer)
-        );
-
-        showMessage(
-            "Registration successful! Opening your account...",
-            "#198754"
-        );
-
-        setTimeout(function() {
-
-            window.location.replace("account.html");
-
-        }, 1000);
-
-    } catch (error) {
-
-        console.error("Registration error:", error);
-
-        showMessage(error.message);
-
-        isRegistering = false;
-
+    if (!customerDetails) {
+        throw new Error("Please fill your registration details first.");
     }
+
+    const userJsonUrl = userObj && userObj.user_json_url;
+
+    if (!userJsonUrl) {
+        throw new Error("Phone.Email verification details not received.");
+    }
+
+    showMessage("Verifying your mobile number...", "#198754");
+
+    const response = await fetch(API_BASE + "/phone-email-login", {
+
+        method: "POST",
+
+        headers: {
+            "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+            user_json_url: userJsonUrl
+        })
+
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success || !data.verified) {
+        throw new Error(data.message || "Mobile verification failed.");
+    }
+
+    if (data.mobile !== customerDetails.mobile) {
+        throw new Error("Verified mobile number does not match.");
+    }
+
+    const customer = {
+
+        name: customerDetails.name,
+        mobile: data.mobile,
+        email: customerDetails.email,
+        address: customerDetails.address,
+        verified: true,
+        registered: true,
+        loginTime: new Date().toISOString()
+
+    };
+
+    localStorage.setItem("hnCustomer", JSON.stringify(customer));
+
+    showMessage("Account created successfully!", "#198754");
+
+    setTimeout(function() {
+        window.location.replace("account.html");
+    }, 1000);
+
+} catch (error) {
+
+    console.error("Registration error:", error);
+
+    showMessage(error.message);
+
+    isRegistering = false;
+
+}
 
 };
