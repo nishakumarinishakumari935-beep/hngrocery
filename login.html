@@ -1,55 +1,40 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Customer Login | HN GROCERY</title>
+<title>Customer Login | HN GROCERY</title>
 
-    <link rel="stylesheet" href="login.css">
-</head>
+<link rel="stylesheet" href="login.css">
 
-<body>
+</head><body><div class="login-container"><div class="logo">🛒</div>
 
-<div class="login-container">
+<h1>HN GROCERY</h1>
 
-    <div class="logo">🛒</div>
+<p class="subtitle">Welcome to HN GROCERY</p>
 
-    <h1>HN GROCERY</h1>
+<h2>Customer Login</h2>
 
-    <p class="subtitle">Welcome to HN GROCERY</p>
+<p>Login securely using your mobile number.</p>
 
-    <h2>Customer Login</h2>
-
-    <p>Login securely using your mobile number.</p>
-
-    <div class="pe_signin_button"
-         data-client-id="15977022581447472316">
-    </div>
-
-    <p id="message" role="status">
-        Please login using your mobile number.
-    </p>
-
-    <div class="divider">OR</div>
-
-    <p class="register-text">
-        New Customer?
-        <a href="register.html">Create Account</a>
-    </p>
-
-    <p class="footer">
-        Quality Products • Trusted Service
-    </p>
-
+<div class="pe_signin_button"
+     id="loginPhoneButton"
+     data-client-id="15977022581447472316">
 </div>
 
-<!-- Phone.Email SDK -->
-<script src="https://www.phone.email/sign_in_button_v1.js"></script>
+<p id="message" role="status">
+    Sign in using your registered mobile number.
+</p>
 
-<!-- HN Grocery Login -->
-<script src="login.js"></script>
+<div class="divider">OR</div>
 
-</body>
+<p class="register-text">
+    New Customer?
+    <a href="register.html">Create Account</a>
+</p>
+
+<p class="footer">
+    Quality Products • Trusted Service
+</p>
+
+</div><script src="https://www.phone.email/sign_in_button_v1.js"></script><script src="login.js"></script></body>
 </html>
