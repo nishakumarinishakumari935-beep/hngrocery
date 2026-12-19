@@ -1,1 +1,86 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Orders | HN GROCERY</title>
+    <link rel="stylesheet" href="account.css">
+
+    <style>
+        .orders-container {
+            max-width: 850px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px #0001;
+        }
+
+        .order-card h3 {
+            color: #7137a8;
+        }
+
+        .order-card p {
+            margin: 8px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            color: green;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px 10px;
+        }
+
+        .back-button {
+            display: inline-block;
+            padding: 10px 18px;
+            background: #7137a8;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="header">
+    <a href="index.html" class="brand">🛒 HN GROCERY</a>
+    <a href="account.html" class="home-link">My Account</a>
+</header>
+
+<main class="orders-container">
+
+    <h1>My Orders</h1>
+    <p>Your Order History</p>
+
+    <div id="ordersList">
+        Loading orders...
+    </div>
+
+    <br>
+
+    <a href="account.html" class="back-button">
+        Back to Account
+    </a>
+
+</main>
+
+<footer>
+    Quality Products • Trusted Service
+</footer>
+
+<script src="customer-orders.js"></script>
+
+</body>
+</html>
