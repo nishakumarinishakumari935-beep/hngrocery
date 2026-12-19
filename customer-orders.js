@@ -3,7 +3,6 @@ const API_URL = "https://hn-payment-backend-1.onrender.com";
 document.addEventListener("DOMContentLoaded", loadOrders);
 
 async function loadOrders() {
-
     const ordersList = document.getElementById("ordersList");
 
     let customer;
@@ -16,86 +15,145 @@ async function loadOrders() {
         customer = null;
     }
 
+    const token = localStorage.getItem("hnCustomerToken");
+
     if (
         !customer ||
         customer.verified !== true ||
-        !/^[6-9]\d{9}$/.test(customer.mobile || "")
+        !/^[6-9]\d{9}$/.test(customer.mobile || "") ||
+        !token
     ) {
         window.location.replace("login.html");
         return;
     }
 
-    // Purane browser me locally saved order dikhane ki koshish.
-    let localOrders = [];
+    ordersList.innerHTML = `
+        <div class="empty">
+            <h2>⏳ Loading Orders...</h2>
+            <p>Please wait.</p>
+        </div>
+    `;
 
     try {
-        const lastOrder = JSON.parse(
-            localStorage.getItem("hnLastOrder") || "null"
-        );
-
-        const currentOrder = JSON.parse(
-            localStorage.getItem("hnOrder") || "null"
-        );
-
-        [lastOrder, currentOrder].forEach(order => {
-            if (
-                order &&
-                order.mobile === customer.mobile &&
-                !localOrders.some(x => x.orderId === order.orderId)
-            ) {
-                localOrders.push(order);
+        const response = await fetch(API_URL + "/my-orders", {
+            method: "GET",
+            headers: {
+                "Authorization": "Bearer " + token
             }
         });
 
-    } catch (error) {
-        console.error(error);
-    }
+        const result = await response.json();
 
-    // Database se history tabhi milegi jab backend par
-    // authenticated My Orders API bani ho.
-    ordersList.innerHTML = "";
+        if (response.status === 401) {
+            localStorage.removeItem("hnCustomerToken");
+            window.location.replace("login.html");
+            return;
+        }
 
-    if (localOrders.length === 0) {
-        ordersList.innerHTML = `
-            <div class="empty">
-                <h2>📦 No Orders Found</h2>
-                <p>Your order history will appear here.</p>
-            </div>
-        `;
-        return;
-    }
+        if (!response.ok || !result.success) {
+            throw new Error(
+                result.message || "Unable to load orders."
+            );
+        }
 
-    localOrders.sort((a, b) =>
-        new Date(b.orderDate || 0) - new Date(a.orderDate || 0)
-    );
+        const databaseOrders = result.orders || [];
 
-    localOrders.forEach(order => {
+        // LOCAL ORDERS ALSO DISPLAY
+        let localOrders = [];
 
-        const card = document.createElement("div");
-        card.className = "order-card";
+        try {
+            const lastOrder = JSON.parse(
+                localStorage.getItem("hnLastOrder") || "null"
+            );
 
-        const details = [
-            ["Product", order.productName],
-            ["Quantity", (order.quantity || 0) + " Packets"],
-            ["Price", "₹" + (order.price || 0)],
-            ["Total", "₹" + (order.totalAmount || 0)],
-            ["Payment", order.paymentMethod || "Not available"],
-            ["Payment Status", order.paymentStatus || "Pending"],
-            ["Order Status", order.orderStatus || "Confirmed"],
-            ["Order Date", order.orderDate || "Not available"],
-            ["Expected Delivery", order.deliveryDate || "Not available"]
-        ];
+            const currentOrder = JSON.parse(
+                localStorage.getItem("hnOrder") || "null"
+            );
 
-        const heading = document.createElement("h3");
-        heading.textContent = "📦 " + (order.productName || "Customer Order");
-        card.appendChild(heading);
+            [lastOrder, currentOrder].forEach(order => {
+                if (
+                    order &&
+                    order.mobile === customer.mobile &&
+                    !databaseOrders.some(
+                        x => x.orderId === order.orderId
+                    ) &&
+                    !localOrders.some(
+                        x => x.orderId === order.orderId
+                    )
+                ) {
+                    localOrders.push(order);
+                }
+            });
 
-        details.forEach(([label, value]) => {
-            const p = document.createElement("p");
-            p.textContent = label + ": " + (value ?? "Not available");
-            card.appendChild(p);
+        } catch (error) {
+            console.error("Local order error:", error);
+        }
+
+        const allOrders = [...databaseOrders, ...localOrders];
+
+        allOrders.sort((a, b) =>
+            new Date(b.createdAt || b.orderDate || 0) -
+            new Date(a.createdAt || a.orderDate || 0)
+        );
+
+        ordersList.innerHTML = "";
+
+        if (allOrders.length === 0) {
+            ordersList.innerHTML = `
+                <div class="empty">
+                    <h2>📦 No Orders Found</h2>
+                    <p>Your order history will appear here.</p>
+                </div>
+            `;
+            return;
+        }
+
+        allOrders.forEach(order => {
+            const card = document.createElement("div");
+            card.className = "order-card";
+
+            const heading = document.createElement("h3");
+            heading.textContent =
+                "📦 " + (order.productName || "Customer Order");
+
+            card.appendChild(heading);
+
+            const details = [
+                ["Order ID", order.orderId],
+                ["Customer", order.customerName],
+                ["Mobile", order.mobile],
+                ["Product", order.productName],
+                ["Quantity", (order.quantity || 0) + " Packets"],
+                ["Price", "₹" + (order.price || 0)],
+                ["Total", "₹" + (order.totalAmount || 0)],
+                ["Payment Method", order.paymentMethod],
+                ["Payment Status", order.paymentStatus],
+                ["Order Status", order.orderStatus],
+                ["Order Date", order.orderDate],
+                ["Expected Delivery", order.deliveryDate],
+                ["Email Notification", order.emailNotificationStatus]
+            ];
+
+            details.forEach(([label, value]) => {
+                const p = document.createElement("p");
+                p.textContent =
+                    label + ": " + (value || "Not available");
+
+                card.appendChild(p);
+            });
+
+            ordersList.appendChild(card);
         });
 
-        ordersList.appendChild(card);
-    });
+    } catch (error) {
+        console.error("My Orders Error:", error);
+
+        ordersList.innerHTML = `
+            <div class="empty">
+                <h2>⚠️ Unable to Load Orders</h2>
+                <p>${error.message}</p>
+                <button onclick="location.reload()">Try Again</button>
+            </div>
+        `;
+    }
 }
