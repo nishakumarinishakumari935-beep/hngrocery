@@ -1,4 +1,4 @@
-const API_BASE = "https://hn-payment-backend-1.onrender.com";
+ const API_BASE = "https://hn-payment-backend-1.onrender.com";
 
 const message = document.getElementById("message");
 
